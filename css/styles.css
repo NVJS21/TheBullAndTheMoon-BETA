@@ -1242,20 +1242,48 @@ a.carousel__slide {
 
 /* ── Responsive: 1 slide on mobile ── */
 @media (max-width: 580px) {
+
+    /* Clip so adjacent cards are never visible */
+    .carousel__viewport {
+        overflow: hidden;
+        /* Remove the edge-fade mask — not needed when clipped */
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    /* Single card fills 100% of the clipped viewport, gap not needed */
     .carousel__slide {
         flex: 0 0 100%;
     }
 
+    /* Row layout: prev | [card] | next — keep both arrows always on screen */
+    .carousel {
+        align-items: center;
+        gap: 0;
+        padding: 16px 0 24px;
+    }
+
     .carousel__arrow {
-        width: 42px;
-        height: 42px;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        /* Ensure arrows never hide behind overflow */
+        position: relative;
+        z-index: 2;
     }
 
     .carousel__arrow--prev {
-        margin-right: 10px;
+        margin-right: 8px;
+        margin-left: 0;
     }
 
     .carousel__arrow--next {
-        margin-left: 10px;
+        margin-left: 8px;
+        margin-right: 0;
+    }
+
+    /* No hover-scale on mobile (touch UX) */
+    .carousel__slide:hover {
+        transform: none;
     }
 }
