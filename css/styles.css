@@ -252,17 +252,18 @@ ul {
     transform: translateY(-2px);
 }
 
-/* Red button (BULL CTA) */
+/* Pearl button (BULL CTA) */
 .btn--red {
-    background: var(--red-10);
-    border-color: var(--red);
-    color: var(--red);
-    box-shadow: 0 0 22px var(--red-10);
+    background: var(--pearl-10);
+    border-color: var(--pearl);
+    color: var(--text-dark);
+    /* Dark text for contrast against light background */
+    box-shadow: 0 0 22px var(--pearl-10);
 }
 
 .btn--red:hover {
-    background: var(--red-18);
-    box-shadow: 0 0 38px var(--red-30), 0 0 0 1px var(--red-30);
+    background: var(--pearl-18);
+    box-shadow: 0 0 38px var(--pearl-30), 0 0 0 1px var(--pearl-30);
     transform: translateY(-2px);
 }
 
@@ -325,9 +326,9 @@ ul {
     background: linear-gradient(90deg, var(--pearl), transparent);
 }
 
-/* BULL title underline → Red */
+/* BULL title underline → Pearl */
 .block--bull .block__title::after {
-    background: linear-gradient(90deg, var(--red), transparent);
+    background: linear-gradient(90deg, var(--pearl), transparent);
 }
 
 .is-in .section__title::after,
@@ -569,18 +570,19 @@ ul {
     color: var(--pearl);
 }
 
-/* BULL — light background, Neon Red accents */
+/* BULL — light background, Pearl White accents */
 .block--bull {
     background: var(--light);
     color: var(--text-dark);
 }
 
 .block--bull .list li::marker {
-    color: var(--red);
+    color: var(--text-dark);
+    /* Using dark text for markers since background is light */
 }
 
 .block--bull .block__key {
-    color: var(--red);
+    color: var(--text-dark);
 }
 
 .block__inner {

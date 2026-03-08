@@ -3,6 +3,7 @@
    - Hero particle canvas (Pearl White palette)
    - Reveal on scroll (IntersectionObserver)
    - Header scroll state
+   - Hero logo hover GIF
    - Projects carousel (mobile only — 3 slides)
    - Leaflet interactive map (Global section)
    - Contact form handler (EmailJS)
@@ -42,6 +43,32 @@
     } else {
         reveals.forEach(el => el.classList.add("is-in"));
     }
+
+    // ════════════════════════════════════════════════
+    // HERO LOGO HOVER GIF
+    // Only animates the hero logo (logo-hero.png)
+    // Requires: id="hero-logo" in the HTML img tag
+    // ════════════════════════════════════════════════
+    (function initHeroLogoHover() {
+        const heroLogo = document.getElementById("hero-logo");
+        if (!heroLogo) return;
+
+        const staticSrc = "assets/logos/logo-hero.png";
+        const gifSrc = "assets/logos/logo-hover.gif";
+        let resetTimer = null;
+
+        heroLogo.addEventListener("mouseenter", () => {
+            clearTimeout(resetTimer);
+            heroLogo.src = `${gifSrc}?t=${Date.now()}`;
+        });
+
+        heroLogo.addEventListener("mouseleave", () => {
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+                heroLogo.src = staticSrc;
+            }, 30);
+        });
+    })();
 
     // ════════════════════════════════════════════════
     // HERO PARTICLE CANVAS (Pearl White palette)
@@ -605,7 +632,10 @@
         document.dispatchEvent(new Event("langchange"));
     }
 
-    applyLang("en");
+    // Detect browser language
+    const browserLang = navigator.language || navigator.userLanguage;
+    const initialLang = (browserLang && browserLang.toLowerCase().startsWith("es")) ? "es" : "en";
+    applyLang(initialLang);
 
     if (langBtn) {
         langBtn.addEventListener("click", () => {
