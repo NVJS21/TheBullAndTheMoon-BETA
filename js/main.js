@@ -280,13 +280,13 @@
             attributionControl: true
         });
 
-        // Google Maps style tile layer
+        // Light-style tile layer (CartoDB Voyager - Google Maps style)
         L.tileLayer(
-            "https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
+            "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
             {
-                attribution: '&copy; Google Maps',
-                maxZoom: 20,
-                subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+                attribution: '&copy; OpenStreetMap, &copy; CARTO',
+                subdomains: "abcd",
+                maxZoom: 19
             }
         ).addTo(map);
 
@@ -303,8 +303,11 @@
                 </div>
             `, { closeButton: false });
 
-            marker.on("click", () => {
-                window.open(loc.mapsUrl, "_blank", "noopener,noreferrer");
+            // Fix for mobile where popup blocks click
+            marker.on("click", (e) => {
+                setTimeout(() => {
+                    window.open(loc.mapsUrl, "_blank", "noopener,noreferrer");
+                }, 50);
             });
         });
 
@@ -312,7 +315,6 @@
         const officeBtns = document.querySelectorAll("#offices-list .office");
         officeBtns.forEach(btn => {
             btn.addEventListener("click", () => {
-                // Highlight active button
                 officeBtns.forEach(b => b.classList.remove("is-active"));
                 btn.classList.add("is-active");
 
@@ -324,8 +326,15 @@
             });
         });
 
-        // Invalidate size after reveal animation
-        setTimeout(() => map.invalidateSize(), 500);
+        // Robust re-measurement when map enters viewport
+        const mapObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    setTimeout(() => map.invalidateSize(), 400); // 400ms matches CSS transition
+                }
+            });
+        }, { threshold: 0.1 });
+        mapObserver.observe(mapEl.parentElement); // Observe the .map-container.reveal
     })();
 
     // ════════════════════════════════════════════════
