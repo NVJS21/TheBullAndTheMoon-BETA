@@ -43,20 +43,7 @@
     } else {
         reveals.forEach(el => el.classList.add("is-in"));
     }
-    // ════════════════════════════════════════════════
-    // HERO LOGO HOVER (Mobile Touch Support)
-    // ════════════════════════════════════════════════
-    (function initHeroLogoHover() {
-        const wrapper = document.querySelector(".hero__logo-wrapper");
-        if (!wrapper) return;
 
-        const activate = () => wrapper.classList.add("is-active");
-        const deactivate = () => wrapper.classList.remove("is-active");
-
-        wrapper.addEventListener("touchstart", activate, { passive: true });
-        wrapper.addEventListener("touchend", deactivate, { passive: true });
-        wrapper.addEventListener("touchcancel", deactivate, { passive: true });
-    })();
 
 
     // ════════════════════════════════════════════════

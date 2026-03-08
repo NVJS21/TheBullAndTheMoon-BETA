@@ -5,8 +5,9 @@ def process_gif(input_path, output_path):
     try:
         img = Image.open(input_path)
         
-        # Crop box: bottom 90 pixels removed.
-        box = (0, 0, 1280, 720 - 90)
+        # Crop box: top 90 pixels removed, bottom 90 pixels removed.
+        # This keeps the glowing logo perfectly centered vertically.
+        box = (0, 90, 1280, 720 - 90)
         
         frames = []
         durations = []
@@ -27,7 +28,7 @@ def process_gif(input_path, output_path):
             print("Error: Trimmed all frames!")
             return
             
-        # Step 3: Crop the remaining frames
+        # Step 3: Crop the remaining frames symmetrically
         final_frames = [f.crop(box) for f in trimmed_frames]
         
         # Step 4: Save
@@ -45,4 +46,4 @@ def process_gif(input_path, output_path):
         print(f"Error: {e}")
 
 if __name__ == "__main__":
-    process_gif('assets/logos/logo-hover.gif', 'assets/logos/logo-loop-cropped.gif')
+    process_gif('assets/logos/logo-hover.gif', 'assets/logos/logo-hero-final.gif')
