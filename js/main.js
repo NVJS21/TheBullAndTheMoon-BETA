@@ -44,44 +44,7 @@
         reveals.forEach(el => el.classList.add("is-in"));
     }
 
-    // ════════════════════════════════════════════════
-    // LOGO HOVER GIF (Desktop & Mobile)
-    // Animates both the header and hero logos
-    // ════════════════════════════════════════════════
-    (function initLogoHover() {
-        const logos = [
-            { el: document.getElementById("header-logo"), static: "assets/logos/logo-main.png" },
-            { el: document.getElementById("hero-logo"), static: "assets/logos/logo-hero.png" }
-        ];
 
-        const gifSrc = "assets/logos/logo-hover.gif";
-
-        logos.forEach(logo => {
-            if (!logo.el) return;
-            let resetTimer = null;
-
-            const playGif = () => {
-                clearTimeout(resetTimer);
-                logo.el.src = `${gifSrc}?t=${Date.now()}`;
-            };
-
-            const stopGif = () => {
-                clearTimeout(resetTimer);
-                resetTimer = setTimeout(() => {
-                    logo.el.src = logo.static;
-                }, 30);
-            };
-
-            // Desktop hover
-            logo.el.addEventListener("mouseenter", playGif, { passive: true });
-            logo.el.addEventListener("mouseleave", stopGif, { passive: true });
-
-            // Mobile touch
-            logo.el.addEventListener("touchstart", playGif, { passive: true });
-            logo.el.addEventListener("touchend", stopGif, { passive: true });
-            logo.el.addEventListener("touchcancel", stopGif, { passive: true });
-        });
-    })();
 
     // ════════════════════════════════════════════════
     // HERO PARTICLE CANVAS (Pearl White palette)
@@ -270,15 +233,15 @@
             { name: "India — Bangalore", lat: 12.9716, lng: 77.5946, mapsUrl: "https://maps.google.com/maps?q=Bangalore,+India" }
         ];
 
-        // Custom marker icon (uses Neon Red glow)
+        // Custom marker icon (uses Pearl White glow)
         const markerIcon = L.divIcon({
             className: "",
             html: `<div style="
                 width:16px; height:16px;
                 border-radius:50%;
-                background:#FF3E3E;
+                background:#F5F5F7;
                 border:3px solid #fff;
-                box-shadow:0 0 0 3px rgba(255,62,62,.35), 0 4px 14px rgba(0,0,0,.4);
+                box-shadow:0 0 0 3px rgba(245,245,247,.35), 0 4px 14px rgba(0,0,0,.4);
             "></div>`,
             iconSize: [16, 16],
             iconAnchor: [8, 8],
@@ -293,11 +256,11 @@
             attributionControl: true
         });
 
-        // Light-style tile layer (CartoDB Voyager - Google Maps style)
+        // Dark-style tile layer (CartoDB Dark Matter)
         L.tileLayer(
-            "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+            "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
             {
-                attribution: '&copy; OpenStreetMap, &copy; CARTO',
+                attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
                 subdomains: "abcd",
                 maxZoom: 19
             }
@@ -316,11 +279,8 @@
                 </div>
             `, { closeButton: false });
 
-            // Fix for mobile where popup blocks click
-            marker.on("click", (e) => {
-                setTimeout(() => {
-                    window.open(loc.mapsUrl, "_blank", "noopener,noreferrer");
-                }, 50);
+            marker.on("click", () => {
+                window.open(loc.mapsUrl, "_blank", "noopener,noreferrer");
             });
         });
 
@@ -328,6 +288,7 @@
         const officeBtns = document.querySelectorAll("#offices-list .office");
         officeBtns.forEach(btn => {
             btn.addEventListener("click", () => {
+                // Highlight active button
                 officeBtns.forEach(b => b.classList.remove("is-active"));
                 btn.classList.add("is-active");
 
@@ -339,15 +300,8 @@
             });
         });
 
-        // Robust re-measurement when map enters viewport
-        const mapObserver = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    setTimeout(() => map.invalidateSize(), 400); // 400ms matches CSS transition
-                }
-            });
-        }, { threshold: 0.1 });
-        mapObserver.observe(mapEl.parentElement); // Observe the .map-container.reveal
+        // Invalidate size after reveal animation
+        setTimeout(() => map.invalidateSize(), 500);
     })();
 
     // ════════════════════════════════════════════════
