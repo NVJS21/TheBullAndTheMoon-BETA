@@ -4,17 +4,20 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0a0f1c" />
+    <meta name="theme-color" content="#121212" />
 
     <title>The Bull and The Moon</title>
     <meta name="description"
         content="Strategic consulting and technology development company focused on Artificial Intelligence. Where Vision Meets Power." />
 
-    <!-- Tipografía moderna, seria (Sans variable) -->
+    <!-- Tipografía -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Manrope: moderna, limpia, corporativa -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS (interactive map) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
     <!-- CSS externo -->
     <link rel="stylesheet" href="css/styles.css" />
@@ -32,7 +35,7 @@
             </a>
 
             <nav class="nav" aria-label="Primary">
-                <a class="nav__link" href="#about" data-i18n="nav.about">About</a>
+                <a class="nav__link" href="#company" data-i18n="nav.about">La Empresa</a>
                 <a class="nav__link" href="#approach" data-i18n="nav.approach">Approach</a>
                 <a class="nav__link" href="#projects" data-i18n="nav.projects">Projects</a>
                 <a class="nav__link" href="#global" data-i18n="nav.global">Global</a>
@@ -40,12 +43,10 @@
             </nav>
 
             <div class="header__actions">
-                <!-- Botón idioma con bandera + siglas -->
                 <button class="btn btn--dark btn--pill lang" type="button" data-lang-toggle
                     aria-label="Change language">
                     <span class="lang__text" data-lang-text>ES</span>
                 </button>
-
                 <a class="btn btn--dark btn--pill" href="#contact" data-i18n="cta.header">
                     Start your AI journey
                 </a>
@@ -55,7 +56,8 @@
 
     <!-- MAIN -->
     <main id="main">
-        <!-- HERO -->
+
+        <!-- ════════ HERO ════════ -->
         <section class="hero" id="top">
             <div class="container hero__grid">
                 <div class="hero__content reveal">
@@ -78,56 +80,59 @@
                         <a class="btn btn--dark btn--pill" href="#contact" data-i18n="cta.primary">
                             Start your AI journey
                         </a>
-
                         <a class="btn btn--ghost btn--pill" href="#projects" data-i18n="cta.secondary">
                             View use cases
                         </a>
                     </div>
                 </div>
-
             </div>
-
         </section>
 
-        <!-- ABOUT -->
-        <section class="section section--light" id="about">
+        <!-- ════════ LA EMPRESA (ABOUT) ════════ -->
+        <section class="section section--light" id="company">
             <div class="container">
                 <div class="section__head reveal">
-                    <h2 class="section__title" data-i18n="about.title">A new way to build Artificial Intelligence</h2>
+                    <h2 class="section__title" data-i18n="about.title">La Empresa</h2>
                     <p class="section__text" data-i18n="about.text">
-                        The Bull and The Moon was created to bridge the gap between imagination and execution in
-                        Artificial Intelligence.
-                        We believe AI projects must start with a clear vision and end with powerful, reliable
-                        technology.
-                        That is why we structured our company around two complementary departments: MOON and BULL.
-                        Together, they form a complete AI ecosystem.
+                        The Bull and The Moon nace para ayudar a las empresas a convertir ideas en soluciones reales
+                        de Inteligencia Artificial. Creemos que la IA solo tiene sentido cuando una buena visión se
+                        transforma en tecnología que funciona de verdad.
+                        Por eso organizamos la compañía en dos áreas que trabajan juntas: MOON, donde nacen las ideas,
+                        la estrategia y donde ponemos un foco especial en la formación continua en IA para equipos y
+                        organizaciones; y BULL, donde esas ideas se convierten en soluciones tecnológicas sólidas y
+                        listas para funcionar.
+                        Juntas forman un ecosistema completo de IA pensado para acompañar a cada proyecto desde la
+                        inspiración hasta la implementación.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- APPROACH WRAPPER -->
+        <!-- ════════ APPROACH  (MOON + BULL) ════════ -->
         <section class="section" id="approach">
+
             <!-- MOON -->
             <div class="block block--moon">
                 <div class="container block__inner">
                     <div class="block__content reveal">
-                        <h2 class="block__title" data-i18n="moon.title">MOON – Vision and Strategy</h2>
+                        <h2 class="block__title" data-i18n="moon.title">MOON – Visión y Estrategia</h2>
                         <p class="block__text" data-i18n="moon.text">
-                            MOON is where ideas are born. We analyze, imagine and define AI projects together with our
-                            clients,
-                            combining their business knowledge with our expertise in Artificial Intelligence.
+                            MOON es donde nacen las ideas. Analizamos, imaginamos y definimos proyectos de IA JUNTO a
+                            nuestros clientes, combinando su conocimiento del negocio con nuestra experiencia en
+                            Inteligencia Artificial.
                         </p>
 
                         <ul class="list">
-                            <li data-i18n="moon.li1">AI consulting and advisory</li>
-                            <li data-i18n="moon.li2">State-of-the-art analysis</li>
-                            <li data-i18n="moon.li3">Project ideation and definition</li>
-                            <li data-i18n="moon.li4">Strategic alignment with business goals</li>
-                            <li data-i18n="moon.li5">Local, national and international projects</li>
+                            <li data-i18n="moon.li1">Consultoría y asesoramiento en IA.</li>
+                            <li data-i18n="moon.li2">Análisis del estado del arte.</li>
+                            <li data-i18n="moon.li3">Ideación y definición de proyectos.</li>
+                            <li data-i18n="moon.li4">Prototipado.</li>
+                            <li data-i18n="moon.li5">Alineación estratégica con objetivos de negocio.</li>
+                            <li data-i18n="moon.li6">Formación Continua.</li>
                         </ul>
 
-                        <p class="block__key" data-i18n="moon.key">MOON imagines what AI can be.</p>
+                        <p class="block__key" data-i18n="moon.key">MOON imagina lo que la IA puede ser en cada empresa.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -136,42 +141,76 @@
             <div class="block block--bull">
                 <div class="container block__inner">
                     <div class="block__content reveal">
-                        <h2 class="block__title" data-i18n="bull.title">BULL – Technology and Power</h2>
+                        <h2 class="block__title" data-i18n="bull.title">BULL – Tecnología y Potencia</h2>
                         <p class="block__text" data-i18n="bull.text">
-                            BULL is where ideas become reality. We develop, integrate and deploy AI solutions using
-                            advanced software
-                            and hardware systems, ensuring performance, scalability and reliability.
+                            BULL es donde las ideas se convierten en realidad. Desarrollamos, integramos y desplegamos
+                            soluciones de IA con sistemas avanzados de software y hardware, garantizando rendimiento,
+                            escalabilidad y fiabilidad.
                         </p>
 
-                        <ul class="list list--dark">
-                            <li data-i18n="bull.li1">AI solution development</li>
-                            <li data-i18n="bull.li2">System integration</li>
-                            <li data-i18n="bull.li3">Advanced infrastructure</li>
-                            <li data-i18n="bull.li4">Scalable architectures</li>
-                            <li data-i18n="bull.li5">High-performance execution</li>
+                        <ul class="list">
+                            <li data-i18n="bull.li1">Desarrollo de soluciones de IA.</li>
+                            <li data-i18n="bull.li2">Integración de sistemas propietarios.</li>
+                            <li data-i18n="bull.li3">Uso de tecnología ya probada.</li>
+                            <li data-i18n="bull.li4">Infraestructura avanzada.</li>
                         </ul>
 
-                        <p class="block__key" data-i18n="bull.key">BULL builds intelligent power.</p>
+                        <p class="block__key" data-i18n="bull.key">BULL construye poder inteligente.</p>
                     </div>
                 </div>
             </div>
+
         </section>
 
-        <!-- PROJECTS -->
+        <!-- ════════ PROJECTS ════════ -->
         <section class="section section--dark" id="projects">
             <div class="container">
                 <div class="section__head reveal">
-                    <h2 class="section__title" data-i18n="projects.title">Projects Developed</h2>
+                    <h2 class="section__title" data-i18n="projects.title">Projects</h2>
                     <p class="section__text" data-i18n="projects.text">
                         Our experience covers multiple industries and use cases, always focused on real impact and
                         measurable results.
                     </p>
                 </div>
 
-                <!-- Carousel -->
-                <div class="carousel reveal" id="projects-carousel" aria-label="Projects carousel">
+                <!-- ── Desktop: 3-column grid ── -->
+                <div class="projects-grid reveal">
 
-                    <!-- Prev arrow -->
+                    <a class="project-card" href="projects/online-training.html">
+                        <h3 class="project-card__title" data-i18n="projects.c1t">Online Training Platform</h3>
+                        <p class="project-card__text" data-i18n="projects.c1d">
+                            AI generates exams from a syllabus, tracks student progress and learning outcomes
+                            automatically.
+                        </p>
+                        <span class="project-card__tag">EdTech · AI</span>
+                        <span class="project-card__cta">View project →</span>
+                    </a>
+
+                    <a class="project-card" href="projects/decision-dashboards.html">
+                        <h3 class="project-card__title" data-i18n="projects.c2t">Decision-Making Dashboard</h3>
+                        <p class="project-card__text" data-i18n="projects.c2d">
+                            E-commerce analytics across geography, product, age, time — real-time data to drive
+                            strategic decisions.
+                        </p>
+                        <span class="project-card__tag">Analytics · BI</span>
+                        <span class="project-card__cta">View project →</span>
+                    </a>
+
+                    <a class="project-card" href="projects/content-generation.html">
+                        <h3 class="project-card__title" data-i18n="projects.c3t">Content Generation System</h3>
+                        <p class="project-card__text" data-i18n="projects.c3d">
+                            AI-powered pipeline that writes, voices and auto-publishes videos to YouTube, TikTok and
+                            more.
+                        </p>
+                        <span class="project-card__tag">GenAI · Media</span>
+                        <span class="project-card__cta">View project →</span>
+                    </a>
+
+                </div>
+
+                <!-- ── Mobile: Carousel ── -->
+                <div class="carousel" id="projects-carousel" aria-label="Projects carousel">
+
                     <button class="carousel__arrow carousel__arrow--prev" id="carousel-prev"
                         aria-label="Previous project" type="button">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -180,57 +219,36 @@
                         </svg>
                     </button>
 
-                    <!-- Viewport -->
                     <div class="carousel__viewport" aria-live="polite">
                         <div class="carousel__track" id="carousel-track">
 
                             <a class="carousel__slide" href="projects/online-training.html" data-index="0">
-                                <h3 class="carousel__title" data-i18n="projects.c1t">Online Training Platforms</h3>
-                                <p class="carousel__text" data-i18n="projects.c1d">End-to-end AI-powered learning
-                                    systems.</p>
+                                <h3 class="carousel__title" data-i18n="projects.c1t">Online Training Platform</h3>
+                                <p class="carousel__text" data-i18n="projects.c1d">AI generates exams from a syllabus,
+                                    tracks student progress automatically.</p>
                                 <span class="carousel__tag">EdTech · AI</span>
                                 <span class="carousel__cta">View project →</span>
                             </a>
 
-                            <a class="carousel__slide" href="projects/ai-social-networks.html" data-index="1">
-                                <h3 class="carousel__title" data-i18n="projects.c2t">AI-Driven Content Social Networks
-                                </h3>
-                                <p class="carousel__text" data-i18n="projects.c2d">Automated content generation
-                                    integrated with profiles.</p>
-                                <span class="carousel__tag">Social · GenAI</span>
-                                <span class="carousel__cta">View project →</span>
-                            </a>
-
-                            <a class="carousel__slide" href="projects/ecommerce-integration.html" data-index="2">
-                                <h3 class="carousel__title" data-i18n="projects.c3t">E-commerce &amp; Proprietary System
-                                    Integration</h3>
-                                <p class="carousel__text" data-i18n="projects.c3d">Automation and operational efficiency
-                                    improvements.</p>
-                                <span class="carousel__tag">E-comm · Automation</span>
-                                <span class="carousel__cta">View project →</span>
-                            </a>
-
-                            <a class="carousel__slide" href="projects/smart-websites.html" data-index="3">
-                                <h3 class="carousel__title" data-i18n="projects.c4t">Smart &amp; Integrated Websites
-                                </h3>
-                                <p class="carousel__text" data-i18n="projects.c4d">Intelligent interactive websites
-                                    integrated with AI services.</p>
-                                <span class="carousel__tag">Web · AI Services</span>
-                                <span class="carousel__cta">View project →</span>
-                            </a>
-
-                            <a class="carousel__slide" href="projects/decision-dashboards.html" data-index="4">
-                                <h3 class="carousel__title" data-i18n="projects.c5t">Decision-Making Dashboards</h3>
-                                <p class="carousel__text" data-i18n="projects.c5d">Real-time data analysis for strategic
-                                    decisions.</p>
+                            <a class="carousel__slide" href="projects/decision-dashboards.html" data-index="1">
+                                <h3 class="carousel__title" data-i18n="projects.c2t">Decision-Making Dashboard</h3>
+                                <p class="carousel__text" data-i18n="projects.c2d">E-commerce analytics across
+                                    geography, product and time for strategic decisions.</p>
                                 <span class="carousel__tag">Analytics · BI</span>
+                                <span class="carousel__cta">View project →</span>
+                            </a>
+
+                            <a class="carousel__slide" href="projects/content-generation.html" data-index="2">
+                                <h3 class="carousel__title" data-i18n="projects.c3t">Content Generation System</h3>
+                                <p class="carousel__text" data-i18n="projects.c3d">AI writes, voices and auto-publishes
+                                    videos to YouTube, TikTok and more.</p>
+                                <span class="carousel__tag">GenAI · Media</span>
                                 <span class="carousel__cta">View project →</span>
                             </a>
 
                         </div>
                     </div>
 
-                    <!-- Next arrow -->
                     <button class="carousel__arrow carousel__arrow--next" id="carousel-next" aria-label="Next project"
                         type="button">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -241,12 +259,13 @@
 
                 </div>
 
-                <!-- Dot indicators -->
+                <!-- Dot indicators (mobile only) -->
                 <div class="carousel__dots" id="carousel-dots" aria-label="Select slide" role="tablist"></div>
+
             </div>
         </section>
 
-        <!-- GLOBAL -->
+        <!-- ════════ GLOBAL ════════ -->
         <section class="section section--light" id="global">
             <div class="container">
                 <div class="section__head reveal">
@@ -256,48 +275,55 @@
                     </p>
                 </div>
 
-                <div class="offices reveal">
-                    <a class="office" href="https://maps.google.com/maps?q=Miami,+Florida,+USA" target="_blank"
-                        rel="noopener noreferrer">
+                <!-- Location buttons -->
+                <div class="offices reveal" id="offices-list">
+                    <button class="office is-active" type="button" data-lat="25.7617" data-lng="-80.1918"
+                        data-maps="https://maps.google.com/maps?q=Miami,+Florida,+USA">
+                        <svg class="office__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
                         USA — Miami
+                    </button>
+                    <button class="office" type="button" data-lat="-34.9011" data-lng="-56.1645"
+                        data-maps="https://maps.google.com/maps?q=Montevideo,+Uruguay">
                         <svg class="office__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                             <circle cx="12" cy="10" r="3" />
                         </svg>
-                    </a>
-                    <a class="office" href="https://maps.google.com/maps?q=Montevideo,+Uruguay" target="_blank"
-                        rel="noopener noreferrer">
                         Uruguay — Montevideo
+                    </button>
+                    <button class="office" type="button" data-lat="36.7213" data-lng="-4.4214"
+                        data-maps="https://maps.google.com/maps?q=M%C3%A1laga,+Spain">
                         <svg class="office__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                             <circle cx="12" cy="10" r="3" />
                         </svg>
-                    </a>
-                    <a class="office" href="https://maps.google.com/maps?q=M%C3%A1laga,+Spain" target="_blank"
-                        rel="noopener noreferrer">
                         Spain — Málaga
+                    </button>
+                    <button class="office" type="button" data-lat="12.9716" data-lng="77.5946"
+                        data-maps="https://maps.google.com/maps?q=Bangalore,+India">
                         <svg class="office__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                             <circle cx="12" cy="10" r="3" />
                         </svg>
-                    </a>
-                    <a class="office" href="https://maps.google.com/maps?q=Bangalore,+India" target="_blank"
-                        rel="noopener noreferrer">
                         India — Bangalore
-                        <svg class="office__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
-                            <circle cx="12" cy="10" r="3" />
-                        </svg>
-                    </a>
+                    </button>
                 </div>
+
+                <!-- Interactive map -->
+                <div class="map-container reveal">
+                    <div id="site-map"></div>
+                </div>
+
             </div>
         </section>
 
-        <!-- WHY -->
+        <!-- ════════ WHY ════════ -->
         <section class="section section--dark">
             <div class="container">
                 <div class="section__head reveal">
@@ -313,7 +339,7 @@
             </div>
         </section>
 
-        <!-- CONTACT -->
+        <!-- ════════ CONTACT ════════ -->
         <section class="section section--light" id="contact">
             <div class="container">
                 <div class="section__head reveal">
@@ -324,59 +350,67 @@
                     </p>
                 </div>
 
-                <form class="form reveal" action="mailto:yo@bookinnova.net" method="post" enctype="text/plain">
+                <form class="form reveal" id="contact-form" novalidate>
                     <div class="form__grid">
                         <label class="field">
-                            <span class="field__label" data-i18n="form.company">Company Name</span>
-                            <input class="field__input" name="Company Name" type="text" required />
+                            <span class="field__label" data-i18n="form.name">Nombre</span>
+                            <input class="field__input" id="field-name" name="name" type="text" required
+                                autocomplete="name" />
                         </label>
 
                         <label class="field">
-                            <span class="field__label" data-i18n="form.person">Contact Person</span>
-                            <input class="field__input" name="Contact Person" type="text" required />
+                            <span class="field__label" data-i18n="form.company">Empresa</span>
+                            <input class="field__input" id="field-company" name="company" type="text" required
+                                autocomplete="organization" />
+                        </label>
+
+                        <label class="field">
+                            <span class="field__label" data-i18n="form.domain">Dominio</span>
+                            <input class="field__input" id="field-domain" name="domain" type="text"
+                                placeholder="e.g. retail, fintech, healthcare" />
                         </label>
 
                         <label class="field">
                             <span class="field__label" data-i18n="form.email">Email</span>
-                            <input class="field__input" name="Email" type="email" required />
-                        </label>
-
-                        <label class="field">
-                            <span class="field__label" data-i18n="form.domain">Domain or Domains</span>
-                            <input class="field__input" name="Domain or Domains" type="text" />
+                            <input class="field__input" id="field-email" name="email" type="email" required
+                                autocomplete="email" />
                         </label>
 
                         <label class="field field--full">
-                            <span class="field__label" data-i18n="form.message">Message</span>
-                            <textarea class="field__input field__input--area" name="Message" required></textarea>
+                            <span class="field__label" data-i18n="form.message">Mensaje</span>
+                            <textarea class="field__input field__input--area" id="field-message" name="message"
+                                required></textarea>
                         </label>
                     </div>
 
                     <button class="btn btn--light btn--pill" type="submit" data-i18n="cta.send">Send message</button>
+                    <p class="form__feedback" id="form-feedback" aria-live="polite"></p>
                 </form>
             </div>
         </section>
+
     </main>
 
     <!-- FOOTER -->
     <footer class="footer">
-        <!-- Logo central -->
         <div class="footer__logo-wrap">
             <img class="footer__logo" src="assets/logos/logo-mark.png" alt="The Bull and The Moon" />
         </div>
 
-        <!-- Legal links -->
         <nav class="footer__legal" aria-label="Legal">
             <a class="footer__legal-link" href="legal.html">Aviso Legal</a>
             <span class="footer__legal-sep" aria-hidden="true">·</span>
             <a class="footer__legal-link" href="privacy.html">Política de Privacidad</a>
         </nav>
 
-        <!-- Copyright bar -->
         <div class="footer__copy">
             © 2026 The Bull and The Moon. Todos los derechos reservados.
         </div>
     </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN2GGnU=" crossorigin=""></script>
 
     <!-- JS externo -->
     <script src="js/main.js" defer></script>

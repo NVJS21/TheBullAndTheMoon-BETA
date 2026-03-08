@@ -4,9 +4,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0a0f1c" />
-    <title>Decision-Making Dashboards — The Bull and The Moon</title>
-    <meta name="description" content="Real-time AI decision-making dashboards by The Bull and The Moon." />
+    <meta name="theme-color" content="#121212" />
+    <title>Decision-Making Dashboard — The Bull and The Moon</title>
+    <meta name="description"
+        content="Real-time AI e-commerce analytics dashboard: sales by geography, product, demographic and time — strategic intelligence by The Bull and The Moon." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
@@ -23,7 +24,7 @@
                 <img class="brand__logo" src="../assets/logos/logo-main.png" alt="The Bull and The Moon" />
             </a>
             <nav class="nav" aria-label="Primary">
-                <a class="nav__link" href="../index.html#about" data-i18n="nav.about">About</a>
+                <a class="nav__link" href="../index.html#company" data-i18n="nav.about">La Empresa</a>
                 <a class="nav__link" href="../index.html#approach" data-i18n="nav.approach">Approach</a>
                 <a class="nav__link" href="../index.html#projects" data-i18n="nav.projects">Projects</a>
                 <a class="nav__link" href="../index.html#global" data-i18n="nav.global">Global</a>
@@ -41,36 +42,200 @@
     </header>
 
     <main id="main">
+
+        <!-- Hero -->
         <section class="project-hero">
             <div class="container">
                 <a class="project-back" href="../index.html#projects" data-i18n="proj.back">← Back to Projects</a>
-                <div class="project-hero__tag" data-i18n="p5.tag">Analytics · BI</div>
-                <h1 class="project-hero__title" data-i18n="p5.title">Decision-Making Dashboards</h1>
-                <p class="project-hero__subtitle" data-i18n="p5.subtitle">Real-time AI-powered analytics dashboards that
-                    transform raw data into strategic intelligence for executive teams.</p>
+                <div class="project-hero__tag" data-i18n="p2.tag">Analytics · BI</div>
+                <h1 class="project-hero__title" data-i18n="p2.title">Decision-Making Dashboard</h1>
+                <p class="project-hero__subtitle" data-i18n="p2.subtitle">
+                    A real-time e-commerce intelligence dashboard that surfaces actionable insights across geography,
+                    product, buyer demographics and time.
+                </p>
             </div>
         </section>
 
+        <!-- Dashboard Mock-up -->
+        <section class="project-mockup">
+            <div class="container">
+                <div class="dashboard-ui">
+
+                    <!-- KPI Bar -->
+                    <div class="dash-kpi-bar">
+                        <div class="dash-kpi">
+                            <span class="dash-kpi__value">€2.4M</span>
+                            <span class="dash-kpi__label">Revenue MTD</span>
+                        </div>
+                        <div class="dash-kpi">
+                            <span class="dash-kpi__value dash-kpi__value--up">+18%</span>
+                            <span class="dash-kpi__label">vs Last Month</span>
+                        </div>
+                        <div class="dash-kpi">
+                            <span class="dash-kpi__value">14,832</span>
+                            <span class="dash-kpi__label">Orders</span>
+                        </div>
+                        <div class="dash-kpi">
+                            <span class="dash-kpi__value dash-kpi__value--down">−3%</span>
+                            <span class="dash-kpi__label">Return Rate</span>
+                        </div>
+                        <div class="dash-kpi">
+                            <span class="dash-kpi__value">€161</span>
+                            <span class="dash-kpi__label">Avg. Order Value</span>
+                        </div>
+                    </div>
+
+                    <!-- Charts row -->
+                    <div class="dash-charts">
+
+                        <!-- Sales by Region (bar chart mock) -->
+                        <div class="dash-panel dash-panel--tall">
+                            <div class="dash-panel__header">Sales by Region</div>
+                            <div class="dash-bars">
+                                <div class="dash-bar-row">
+                                    <span class="dash-bar-label">🇪🇸 Spain</span>
+                                    <div class="dash-bar-track">
+                                        <div class="dash-bar-fill" style="--w:84%">€840k</div>
+                                    </div>
+                                </div>
+                                <div class="dash-bar-row">
+                                    <span class="dash-bar-label">🇺🇸 USA</span>
+                                    <div class="dash-bar-track">
+                                        <div class="dash-bar-fill" style="--w:68%">€680k</div>
+                                    </div>
+                                </div>
+                                <div class="dash-bar-row">
+                                    <span class="dash-bar-label">🇧🇷 Brazil</span>
+                                    <div class="dash-bar-track">
+                                        <div class="dash-bar-fill" style="--w:45%">€450k</div>
+                                    </div>
+                                </div>
+                                <div class="dash-bar-row">
+                                    <span class="dash-bar-label">🇩🇪 Germany</span>
+                                    <div class="dash-bar-track">
+                                        <div class="dash-bar-fill" style="--w:28%">€280k</div>
+                                    </div>
+                                </div>
+                                <div class="dash-bar-row">
+                                    <span class="dash-bar-label">🌍 Other</span>
+                                    <div class="dash-bar-track">
+                                        <div class="dash-bar-fill dash-bar-fill--dim" style="--w:14%">€150k</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right column: Product + Age + Hours -->
+                        <div class="dash-right-col">
+
+                            <!-- Top Products -->
+                            <div class="dash-panel">
+                                <div class="dash-panel__header">Top Products</div>
+                                <div class="dash-product-list">
+                                    <div class="dash-product"><span>👟 Running Shoes Pro</span> <strong>€310k</strong>
+                                    </div>
+                                    <div class="dash-product"><span>🎒 Trail Backpack X</span> <strong>€218k</strong>
+                                    </div>
+                                    <div class="dash-product"><span>🧥 Fleece Jacket v2</span> <strong>€195k</strong>
+                                    </div>
+                                    <div class="dash-product"><span>🕶 UV Sunglasses</span> <strong>€147k</strong></div>
+                                </div>
+                            </div>
+
+                            <!-- Age Distribution -->
+                            <div class="dash-panel">
+                                <div class="dash-panel__header">Buyer Age Groups</div>
+                                <div class="dash-age-chart">
+                                    <div class="dash-age-bar">
+                                        <div class="dash-age-fill" style="height:40%"></div>
+                                        <span>18–25</span>
+                                    </div>
+                                    <div class="dash-age-bar">
+                                        <div class="dash-age-fill dash-age-fill--top" style="height:88%"></div>
+                                        <span>26–35</span>
+                                    </div>
+                                    <div class="dash-age-bar">
+                                        <div class="dash-age-fill dash-age-fill--top" style="height:72%"></div>
+                                        <span>36–45</span>
+                                    </div>
+                                    <div class="dash-age-bar">
+                                        <div class="dash-age-fill" style="height:38%"></div>
+                                        <span>46–55</span>
+                                    </div>
+                                    <div class="dash-age-bar">
+                                        <div class="dash-age-fill dash-age-fill--dim" style="height:18%"></div>
+                                        <span>55+</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Hourly Heatmap -->
+                    <div class="dash-panel">
+                        <div class="dash-panel__header">Peak Purchase Hours (UTC)</div>
+                        <div class="dash-heatmap">
+                            <!-- 24 cells, varying opacity to represent traffic -->
+                            <div class="hm-cell" title="00h" style="--intensity:.08">00</div>
+                            <div class="hm-cell" title="01h" style="--intensity:.04">01</div>
+                            <div class="hm-cell" title="02h" style="--intensity:.03">02</div>
+                            <div class="hm-cell" title="03h" style="--intensity:.02">03</div>
+                            <div class="hm-cell" title="04h" style="--intensity:.03">04</div>
+                            <div class="hm-cell" title="05h" style="--intensity:.05">05</div>
+                            <div class="hm-cell" title="06h" style="--intensity:.14">06</div>
+                            <div class="hm-cell" title="07h" style="--intensity:.24">07</div>
+                            <div class="hm-cell" title="08h" style="--intensity:.38">08</div>
+                            <div class="hm-cell" title="09h" style="--intensity:.52">09</div>
+                            <div class="hm-cell" title="10h" style="--intensity:.70">10</div>
+                            <div class="hm-cell" title="11h" style="--intensity:.85">11</div>
+                            <div class="hm-cell hm-cell--peak" title="12h" style="--intensity:1">12</div>
+                            <div class="hm-cell" title="13h" style="--intensity:.78">13</div>
+                            <div class="hm-cell" title="14h" style="--intensity:.62">14</div>
+                            <div class="hm-cell" title="15h" style="--intensity:.55">15</div>
+                            <div class="hm-cell" title="16h" style="--intensity:.60">16</div>
+                            <div class="hm-cell" title="17h" style="--intensity:.74">17</div>
+                            <div class="hm-cell hm-cell--peak" title="18h" style="--intensity:.95">18</div>
+                            <div class="hm-cell" title="19h" style="--intensity:.88">19</div>
+                            <div class="hm-cell" title="20h" style="--intensity:.70">20</div>
+                            <div class="hm-cell" title="21h" style="--intensity:.50">21</div>
+                            <div class="hm-cell" title="22h" style="--intensity:.30">22</div>
+                            <div class="hm-cell" title="23h" style="--intensity:.15">23</div>
+                        </div>
+                    </div>
+
+                    <!-- AI Insight -->
+                    <div class="dash-insight">
+                        <span class="dash-insight__icon">🤖</span>
+                        <p><strong>AI Insight:</strong> Sales in Germany dropped 22% on Friday vs. prior 4-week average
+                            — possible shipping delay. Recommend investigating logistics partner performance.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Content -->
         <section class="project-content">
             <div class="container">
                 <div class="project-cols">
                     <div class="project-col">
                         <h2 class="project-col__title" data-i18n="proj.challenge">The Challenge</h2>
-                        <p data-i18n="p5.ch1">Executive teams at fast-growing companies drown in data yet thirst for
-                            insight. Legacy BI tools produce static reports hours or days after events occur, making
-                            proactive decision-making impossible. Critical signals get lost in spreadsheet noise.</p>
-                        <p data-i18n="p5.ch2">Our client needed a real-time intelligence platform that could ingest data
-                            from 12 different sources, surface anomalies automatically, predict trends and present
-                            everything through an intuitive executive interface — with zero tolerance for lag.</p>
+                        <p data-i18n="p2.ch1">The client, a mid-size international e-commerce retailer, was drowning in
+                            data spread across four platforms — orders, inventory, CRM and ad spend — with no unified
+                            view for strategic decisions.</p>
+                        <p data-i18n="p2.ch2">Leadership needed real-time visibility into sales by country, product
+                            category, buyer age group and time-of-day patterns, along with anomaly alerts and trend
+                            forecasts.</p>
                     </div>
                     <div class="project-col">
                         <h2 class="project-col__title" data-i18n="proj.solution">Our Solution</h2>
-                        <p data-i18n="p5.sol1">We built a custom AI analytics platform with a streaming data pipeline
-                            that processes millions of events per day in near real time. Machine learning models
-                            continuously monitor KPIs, detect statistically significant deviations and generate
-                            natural-language explanations for anomalies.</p>
-                        <p data-i18n="p5.sol2">The executive dashboard surfaces prioritised alerts, trend forecasts and
-                            scenario simulations, enabling leadership to act on intelligence — not hindsight.</p>
+                        <p data-i18n="p2.sol1">We built a custom analytics platform with a streaming pipeline that
+                            consolidates all data sources in near real time. Interactive visualisations show sales by
+                            region; histograms and heatmaps break down performance by product, age group and hour.</p>
+                        <p data-i18n="p2.sol2">AI models surface anomalies automatically, generate natural-language
+                            summaries for the executive report and produce weekly trend forecasts — all accessible from
+                            a clean, role-based dashboard.</p>
                     </div>
                 </div>
 
@@ -79,15 +244,15 @@
                     <div class="project-results__grid">
                         <div class="project-stat">
                             <span class="project-stat__number">&lt;2min</span>
-                            <span class="project-stat__label" data-i18n="p5.stat1">Data-to-insight latency</span>
-                        </div>
-                        <div class="project-stat">
-                            <span class="project-stat__number">89%</span>
-                            <span class="project-stat__label" data-i18n="p5.stat2">Anomaly detection accuracy</span>
+                            <span class="project-stat__label" data-i18n="p2.stat1">Data-to-insight latency</span>
                         </div>
                         <div class="project-stat">
                             <span class="project-stat__number">+47%</span>
-                            <span class="project-stat__label" data-i18n="p5.stat3">Decision speed improvement</span>
+                            <span class="project-stat__label" data-i18n="p2.stat2">Decision speed improvement</span>
+                        </div>
+                        <div class="project-stat">
+                            <span class="project-stat__number">+12%</span>
+                            <span class="project-stat__label" data-i18n="p2.stat3">Revenue uplift identified</span>
                         </div>
                     </div>
                 </div>
@@ -95,22 +260,23 @@
                 <div class="project-tech">
                     <h2 class="project-tech__title" data-i18n="proj.tech">Technologies Used</h2>
                     <div class="project-tech__pills">
-                        <span class="tech-pill">Streaming Data Pipelines</span>
+                        <span class="tech-pill">Streaming Pipelines</span>
                         <span class="tech-pill">Anomaly Detection ML</span>
                         <span class="tech-pill">Natural Language Generation</span>
-                        <span class="tech-pill">Predictive Forecasting</span>
                         <span class="tech-pill">Real-Time BI</span>
+                        <span class="tech-pill">Predictive Forecasting</span>
                         <span class="tech-pill">Multi-Source Data Fusion</span>
                     </div>
                 </div>
 
                 <div class="project-cta">
-                    <p data-i18n="p5.cta">Want to turn your data into a strategic advantage?</p>
+                    <p data-i18n="p2.cta">Want to turn your e-commerce data into a strategic advantage?</p>
                     <a class="btn btn--dark btn--pill" href="../index.html#contact" data-i18n="proj.cta.btn">Talk to
                         us</a>
                 </div>
             </div>
         </section>
+
     </main>
 
     <footer class="footer">

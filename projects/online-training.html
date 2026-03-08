@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0a0f1c" />
-    <title>Online Training Platforms — The Bull and The Moon</title>
+    <meta name="theme-color" content="#121212" />
+    <title>Online Training Platform — The Bull and The Moon</title>
     <meta name="description"
-        content="AI-powered end-to-end online training platform development by The Bull and The Moon." />
+        content="AI-powered online training platform: automatic exam generation from syllabus, student tracking and performance analytics by The Bull and The Moon." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
                 <img class="brand__logo" src="../assets/logos/logo-main.png" alt="The Bull and The Moon" />
             </a>
             <nav class="nav" aria-label="Primary">
-                <a class="nav__link" href="../index.html#about" data-i18n="nav.about">About</a>
+                <a class="nav__link" href="../index.html#company" data-i18n="nav.about">La Empresa</a>
                 <a class="nav__link" href="../index.html#approach" data-i18n="nav.approach">Approach</a>
                 <a class="nav__link" href="../index.html#projects" data-i18n="nav.projects">Projects</a>
                 <a class="nav__link" href="../index.html#global" data-i18n="nav.global">Global</a>
@@ -42,36 +42,125 @@
     </header>
 
     <main id="main">
+
+        <!-- Hero -->
         <section class="project-hero">
             <div class="container">
                 <a class="project-back" href="../index.html#projects" data-i18n="proj.back">← Back to Projects</a>
                 <div class="project-hero__tag" data-i18n="p1.tag">EdTech · AI</div>
-                <h1 class="project-hero__title" data-i18n="p1.title">Online Training Platforms</h1>
-                <p class="project-hero__subtitle" data-i18n="p1.subtitle">End-to-end AI-powered learning systems that
-                    adapt to each learner and scale with your organization.</p>
+                <h1 class="project-hero__title" data-i18n="p1.title">Online Training Platform</h1>
+                <p class="project-hero__subtitle" data-i18n="p1.subtitle">
+                    An AI system that automatically generates exams from any syllabus, grades answers and tracks student
+                    learning outcomes.
+                </p>
             </div>
         </section>
 
+        <!-- Mock-up — AI Exam Generator Flow -->
+        <section class="project-mockup">
+            <div class="container">
+                <div class="mockup-ui">
+
+                    <!-- Upload panel -->
+                    <div class="mockup-panel mockup-panel--upload">
+                        <div class="mock-label">📄 Temario / Syllabus</div>
+                        <div class="mock-upload-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="32"
+                                height="32" style="opacity:.55">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span>Unit 4 — Machine Learning Fundamentals.pdf</span>
+                        </div>
+                        <div class="mock-badge mock-badge--processing">⚙ AI Processing…</div>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div class="mockup-arrow">→</div>
+
+                    <!-- Generated questions panel -->
+                    <div class="mockup-panel mockup-panel--questions">
+                        <div class="mock-label">🧪 Generated Questions (5 / 12)</div>
+                        <div class="mock-question">
+                            <span class="mock-q-num">Q1.</span>
+                            What is the primary goal of supervised learning?
+                            <div class="mock-options">
+                                <span class="mock-opt mock-opt--correct">✓ Mapping inputs to labelled outputs</span>
+                                <span class="mock-opt">Grouping unlabelled data</span>
+                                <span class="mock-opt">Maximising a reward signal</span>
+                            </div>
+                        </div>
+                        <div class="mock-question">
+                            <span class="mock-q-num">Q2.</span>
+                            Explain the bias-variance trade-off in 2 sentences.
+                            <div class="mock-open-indicator">Open-ended · LLM-graded</div>
+                        </div>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div class="mockup-arrow">→</div>
+
+                    <!-- Progress panel -->
+                    <div class="mockup-panel mockup-panel--progress">
+                        <div class="mock-label">📊 Student Progress</div>
+                        <div class="mock-student">
+                            <div class="mock-avatar">MR</div>
+                            <div class="mock-student-info">
+                                <div class="mock-name">María R.</div>
+                                <div class="mock-bar-wrap">
+                                    <div class="mock-bar" style="--pct: 84%"></div>
+                                    <span>84%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-student">
+                            <div class="mock-avatar">JP</div>
+                            <div class="mock-student-info">
+                                <div class="mock-name">Jhon P.</div>
+                                <div class="mock-bar-wrap">
+                                    <div class="mock-bar mock-bar--warn" style="--pct: 51%"></div>
+                                    <span>51%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-student">
+                            <div class="mock-avatar">AL</div>
+                            <div class="mock-student-info">
+                                <div class="mock-name">Aiko L.</div>
+                                <div class="mock-bar-wrap">
+                                    <div class="mock-bar" style="--pct: 92%"></div>
+                                    <span>92%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-badge mock-badge--insight">⚠ Jhon needs support on: bias-variance</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Content -->
         <section class="project-content">
             <div class="container">
                 <div class="project-cols">
                     <div class="project-col">
                         <h2 class="project-col__title" data-i18n="proj.challenge">The Challenge</h2>
-                        <p data-i18n="p1.ch1">Traditional e-learning platforms struggle to engage learners and adapt to
-                            individual progress. Companies investing in employee training face high drop-off rates,
-                            inefficient content delivery, and limited visibility into actual learning outcomes.</p>
-                        <p data-i18n="p1.ch2">Our clients needed a solution that could handle thousands of concurrent
-                            users, personalise learning paths in real time, and provide actionable analytics for L&amp;D
-                            teams.</p>
+                        <p data-i18n="p1.ch1">Companies and educational institutions needed a way to turn any training
+                            material into interactive, auto-graded exams without manual effort — saving time and
+                            ensuring consistent evaluation.</p>
+                        <p data-i18n="p1.ch2">They also needed real-time insight into student progress, weak areas and
+                            overall programme effectiveness, accessible from a single dashboard.</p>
                     </div>
                     <div class="project-col">
                         <h2 class="project-col__title" data-i18n="proj.solution">Our Solution</h2>
-                        <p data-i18n="p1.sol1">We designed and developed a full-stack AI-powered training platform
-                            integrating adaptive learning algorithms, natural language processing for content
-                            generation, and a real-time recommendation engine.</p>
-                        <p data-i18n="p1.sol2">The platform automatically adjusts difficulty, pacing and content format
-                            based on each learner's interaction patterns, dramatically improving engagement and
-                            knowledge retention.</p>
+                        <p data-i18n="p1.sol1">We built an AI pipeline that ingests a syllabus (PDF, DOCX, plain text)
+                            and automatically generates multiple-choice, open-ended and true/false questions calibrated
+                            to the content's depth and difficulty.</p>
+                        <p data-i18n="p1.sol2">The system grades answers using LLMs, tracks per-student progress,
+                            detects knowledge gaps and generates personalised feedback reports — all without any human
+                            intervention after the initial upload.</p>
                     </div>
                 </div>
 
@@ -79,16 +168,16 @@
                     <h2 class="project-results__title" data-i18n="proj.results">Results</h2>
                     <div class="project-results__grid">
                         <div class="project-stat">
+                            <span class="project-stat__number">−90%</span>
+                            <span class="project-stat__label" data-i18n="p1.stat1">Exam creation time</span>
+                        </div>
+                        <div class="project-stat">
+                            <span class="project-stat__number">96%</span>
+                            <span class="project-stat__label" data-i18n="p1.stat2">Grading accuracy vs. humans</span>
+                        </div>
+                        <div class="project-stat">
                             <span class="project-stat__number">+68%</span>
-                            <span class="project-stat__label" data-i18n="p1.stat1">Course completion rate</span>
-                        </div>
-                        <div class="project-stat">
-                            <span class="project-stat__number">3.2×</span>
-                            <span class="project-stat__label" data-i18n="p1.stat2">Faster skill acquisition</span>
-                        </div>
-                        <div class="project-stat">
-                            <span class="project-stat__number">−40%</span>
-                            <span class="project-stat__label" data-i18n="p1.stat3">Training cost per employee</span>
+                            <span class="project-stat__label" data-i18n="p1.stat3">Student engagement increase</span>
                         </div>
                     </div>
                 </div>
@@ -97,21 +186,22 @@
                     <h2 class="project-tech__title" data-i18n="proj.tech">Technologies Used</h2>
                     <div class="project-tech__pills">
                         <span class="tech-pill">Large Language Models</span>
-                        <span class="tech-pill">Adaptive Learning Engine</span>
+                        <span class="tech-pill">RAG Pipeline</span>
+                        <span class="tech-pill">Adaptive Testing Engine</span>
                         <span class="tech-pill">Real-Time Analytics</span>
-                        <span class="tech-pill">Video Streaming</span>
                         <span class="tech-pill">Cloud Infrastructure</span>
                         <span class="tech-pill">REST API</span>
                     </div>
                 </div>
 
                 <div class="project-cta">
-                    <p data-i18n="p1.cta">Ready to transform your training programs with AI?</p>
+                    <p data-i18n="p1.cta">Ready to automate your training and evaluation with AI?</p>
                     <a class="btn btn--dark btn--pill" href="../index.html#contact" data-i18n="proj.cta.btn">Talk to
                         us</a>
                 </div>
             </div>
         </section>
+
     </main>
 
     <footer class="footer">

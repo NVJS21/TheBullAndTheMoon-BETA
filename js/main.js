@@ -1,146 +1,53 @@
-/* main.js
-   - Hero particle canvas
+/* ══════════════════════════════════════════════════════
+   main.js — The Bull and The Moon BETA
+   - Hero particle canvas (Pearl White palette)
    - Reveal on scroll (IntersectionObserver)
-   - Parallax suave en watermarks
-   - Morph wave on scroll
-   - Header scroll state (is-scrolled + shadow)
-   - Projects carousel (infinite loop, dots, keyboard, swipe, auto-rotate)
-   - i18n EN/ES (slogan "Where Vision Meets Power" stays always in English)
-*/
+   - Header scroll state
+   - Projects carousel (mobile only — 3 slides)
+   - Leaflet interactive map (Global section)
+   - Contact form handler (EmailJS)
+   - i18n EN/ES
+   ══════════════════════════════════════════════════════ */
 
 (() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // ===== Projects Carousel =====
-    (function initCarousel() {
-        const track = document.getElementById("carousel-track");
-        const dotsEl = document.getElementById("carousel-dots");
-        const btnPrev = document.getElementById("carousel-prev");
-        const btnNext = document.getElementById("carousel-next");
-        if (!track || !dotsEl || !btnPrev || !btnNext) return;
-
-        const slides = Array.from(track.querySelectorAll(".carousel__slide"));
-        const total = slides.length;
-        let current = 0;    // index of the slide that is "center / active"
-        let autoTimer = null;
-
-        // Determine how many slides are visible given the viewport width
-        function visibleCount() {
-            const vw = window.innerWidth;
-            if (vw <= 580) return 1;
-            if (vw <= 860) return 2;
-            return 3;
-        }
-
-        // Build dot buttons once
-        slides.forEach((_, i) => {
-            const dot = document.createElement("button");
-            dot.className = "carousel__dot";
-            dot.setAttribute("role", "tab");
-            dot.setAttribute("aria-label", `Slide ${i + 1}`);
-            dot.addEventListener("click", () => goTo(i));
-            dotsEl.appendChild(dot);
-        });
-        const dots = Array.from(dotsEl.querySelectorAll(".carousel__dot"));
-
-        function getSlideWidth() {
-            // Width of one slide + gap (20px)
-            return slides[0].getBoundingClientRect().width + 20;
-        }
-
-        function render(animated = true) {
-            const vc = visibleCount();
-            // Center the "current" slide when there are ≥3 visible:
-            // offset so that current sits in the middle slot
-            const halfVisible = Math.floor(vc / 2);
-            let offset = current - halfVisible;
-
-            // Clamp: never show empty space before first or after last
-            const maxOffset = total - vc;
-            offset = Math.max(0, Math.min(offset, maxOffset));
-
-            const sw = getSlideWidth();
-            track.style.transition = animated ? "" : "none";
-            track.style.transform = `translateX(-${offset * sw}px)`;
-
-            // Active class
-            slides.forEach((sl, i) => sl.classList.toggle("is-active", i === current));
-
-            // Dots
-            dots.forEach((d, i) => d.classList.toggle("is-active", i === current));
-        }
-
-        function goTo(idx, animated = true) {
-            current = Math.max(0, Math.min(idx, total - 1));
-            render(animated);
-        }
-
-        function next() { goTo((current + 1) % total); }
-        function prev() { goTo((current - 1 + total) % total); }
-
-        btnNext.addEventListener("click", () => { stopAuto(); next(); startAuto(); });
-        btnPrev.addEventListener("click", () => { stopAuto(); prev(); startAuto(); });
-
-        // Keyboard navigation when carousel is focused
-        document.getElementById("projects-carousel")?.addEventListener("keydown", (e) => {
-            if (e.key === "ArrowRight") { stopAuto(); next(); startAuto(); }
-            else if (e.key === "ArrowLeft") { stopAuto(); prev(); startAuto(); }
-        });
-
-        // Touch / swipe support
-        let touchX = null;
-        track.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
-        track.addEventListener("touchend", e => {
-            if (touchX === null) return;
-            const dx = e.changedTouches[0].clientX - touchX;
-            touchX = null;
-            if (Math.abs(dx) < 40) return;
-            stopAuto();
-            dx < 0 ? next() : prev();
-            startAuto();
-        }, { passive: true });
-
-        // Auto-rotate every 4.5 s (skip if reduced-motion)
-        function startAuto() {
-            if (prefersReduced) return;
-            stopAuto();
-            autoTimer = setInterval(next, 4500);
-        }
-        function stopAuto() {
-            clearInterval(autoTimer);
-        }
-
-        // Recalculate on resize (debounced)
-        let resizeTimer;
-        window.addEventListener("resize", () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => render(false), 120);
-        }, { passive: true });
-
-        // Also re-render after i18n swaps (give DOM time to settle)
-        document.addEventListener("langchange", () => setTimeout(() => render(false), 50));
-
-        // Init
-        render(false);
-        startAuto();
-    })();
-
-    // ===== Header: is-scrolled + shadow =====
-
+    // ════════════════════════════════════════════════
+    // HEADER: is-scrolled state
+    // ════════════════════════════════════════════════
     const header = document.querySelector("[data-header]");
     const setHeader = () => {
         if (!header) return;
         const scrolled = window.scrollY > 10;
-        header.style.boxShadow = scrolled ? "0 12px 40px rgba(0,0,0,.25)" : "none";
+        header.style.boxShadow = scrolled ? "0 8px 40px rgba(0,0,0,.35)" : "none";
         header.classList.toggle("is-scrolled", scrolled);
     };
     window.addEventListener("scroll", setHeader, { passive: true });
     setHeader();
 
-    // ===== Hero particle canvas =====
+    // ════════════════════════════════════════════════
+    // REVEAL ON SCROLL
+    // ════════════════════════════════════════════════
+    const reveals = Array.from(document.querySelectorAll(".reveal"));
+    if (!prefersReduced && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add("is-in");
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.10 });
+        reveals.forEach(el => io.observe(el));
+    } else {
+        reveals.forEach(el => el.classList.add("is-in"));
+    }
+
+    // ════════════════════════════════════════════════
+    // HERO PARTICLE CANVAS (Pearl White palette)
+    // ════════════════════════════════════════════════
     (function initParticles() {
         if (prefersReduced) return;
-
         const hero = document.querySelector(".hero");
         if (!hero) return;
 
@@ -152,10 +59,11 @@
         const ctx = canvas.getContext("2d");
         let W, H, particles;
 
+        // Pearl White + soft blue + white
         const COLORS = [
-            "rgba(212,166,76,",   // gold
-            "rgba(140,170,255,",  // blue
-            "rgba(255,255,255,"   // white
+            "rgba(245,245,247,",   // pearl white
+            "rgba(200,200,240,",   // soft lavender
+            "rgba(255,255,255,"    // pure white
         ];
 
         function resize() {
@@ -167,11 +75,11 @@
             return {
                 x: Math.random() * W,
                 y: Math.random() * H,
-                r: Math.random() * 2.2 + 0.4,
-                vx: (Math.random() - 0.5) * 0.28,
-                vy: -(Math.random() * 0.38 + 0.12),
+                r: Math.random() * 2.0 + 0.4,
+                vx: (Math.random() - 0.5) * 0.26,
+                vy: -(Math.random() * 0.36 + 0.10),
                 color: COLORS[Math.floor(Math.random() * COLORS.length)],
-                alpha: Math.random() * 0.45 + 0.10,
+                alpha: Math.random() * 0.42 + 0.08,
                 life: 0,
                 maxLife: Math.random() * 380 + 200
             };
@@ -185,13 +93,11 @@
         let raf;
         function animate() {
             ctx.clearRect(0, 0, W, H);
-
             particles.forEach((p, i) => {
                 p.life++;
                 p.x += p.vx;
                 p.y += p.vy;
 
-                // fade in / out
                 const progress = p.life / p.maxLife;
                 const fade = progress < 0.15
                     ? progress / 0.15
@@ -206,145 +112,297 @@
 
                 if (p.life >= p.maxLife || p.y < -10 || p.x < -10 || p.x > W + 10) {
                     particles[i] = createParticle();
-                    particles[i].y = H + 5; // start from bottom
+                    particles[i].y = H + 5;
                     particles[i].life = 0;
                 }
             });
-
             raf = requestAnimationFrame(animate);
         }
 
-        // Pause when tab is hidden
         document.addEventListener("visibilitychange", () => {
             if (document.hidden) cancelAnimationFrame(raf);
             else raf = requestAnimationFrame(animate);
         });
-
-        window.addEventListener("resize", () => {
-            resize();
-        }, { passive: true });
-
+        window.addEventListener("resize", resize, { passive: true });
         init();
         animate();
     })();
 
-    // ===== Reveal on scroll (IntersectionObserver) =====
-    const reveals = Array.from(document.querySelectorAll(".reveal"));
-    if (!prefersReduced && "IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                if (e.isIntersecting) {
-                    e.target.classList.add("is-in");
-                    io.unobserve(e.target);
+    // ════════════════════════════════════════════════
+    // MOBILE CAROUSEL — 3 slides, 1 visible
+    // Only active when .carousel is visible (mobile)
+    // ════════════════════════════════════════════════
+    (function initCarousel() {
+        const carousel = document.getElementById("projects-carousel");
+        const track = document.getElementById("carousel-track");
+        const dotsEl = document.getElementById("carousel-dots");
+        const btnPrev = document.getElementById("carousel-prev");
+        const btnNext = document.getElementById("carousel-next");
+        if (!track || !dotsEl || !btnPrev || !btnNext) return;
+
+        const slides = Array.from(track.querySelectorAll(".carousel__slide"));
+        const total = slides.length;
+        let current = 0;
+        let autoTimer = null;
+
+        // Build dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement("button");
+            dot.className = "carousel__dot";
+            dot.setAttribute("role", "tab");
+            dot.setAttribute("aria-label", `Slide ${i + 1}`);
+            dot.addEventListener("click", () => goTo(i));
+            dotsEl.appendChild(dot);
+        });
+        const dots = Array.from(dotsEl.querySelectorAll(".carousel__dot"));
+
+        function getSlideWidth() {
+            return slides[0].getBoundingClientRect().width;
+        }
+
+        function render(animated = true) {
+            const sw = getSlideWidth();
+            track.style.transition = animated ? "" : "none";
+            track.style.transform = `translateX(-${current * sw}px)`;
+            slides.forEach((sl, i) => sl.classList.toggle("is-active", i === current));
+            dots.forEach((d, i) => d.classList.toggle("is-active", i === current));
+        }
+
+        function goTo(idx, animated = true) {
+            current = Math.max(0, Math.min(idx, total - 1));
+            render(animated);
+        }
+
+        function next() { goTo((current + 1) % total); }
+        function prev() { goTo((current - 1 + total) % total); }
+
+        btnNext.addEventListener("click", () => { stopAuto(); next(); startAuto(); });
+        btnPrev.addEventListener("click", () => { stopAuto(); prev(); startAuto(); });
+
+        carousel?.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") { stopAuto(); next(); startAuto(); }
+            else if (e.key === "ArrowLeft") { stopAuto(); prev(); startAuto(); }
+        });
+
+        // Touch swipe
+        let touchX = null;
+        track.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+        track.addEventListener("touchend", e => {
+            if (touchX === null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            touchX = null;
+            if (Math.abs(dx) < 40) return;
+            stopAuto();
+            dx < 0 ? next() : prev();
+            startAuto();
+        }, { passive: true });
+
+        function startAuto() {
+            if (prefersReduced) return;
+            stopAuto();
+            autoTimer = setInterval(next, 4500);
+        }
+        function stopAuto() { clearInterval(autoTimer); }
+
+        let resizeTimer;
+        window.addEventListener("resize", () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => render(false), 120);
+        }, { passive: true });
+
+        document.addEventListener("langchange", () => setTimeout(() => render(false), 50));
+
+        render(false);
+        startAuto();
+    })();
+
+    // ════════════════════════════════════════════════
+    // LEAFLET MAP — Global section
+    // ════════════════════════════════════════════════
+    (function initMap() {
+        const mapEl = document.getElementById("site-map");
+        if (!mapEl || typeof L === "undefined") return;
+
+        const locations = [
+            { name: "USA — Miami", lat: 25.7617, lng: -80.1918, mapsUrl: "https://maps.google.com/maps?q=Miami,+Florida,+USA" },
+            { name: "Uruguay — Montevideo", lat: -34.9011, lng: -56.1645, mapsUrl: "https://maps.google.com/maps?q=Montevideo,+Uruguay" },
+            { name: "Spain — Málaga", lat: 36.7213, lng: -4.4214, mapsUrl: "https://maps.google.com/maps?q=M%C3%A1laga,+Spain" },
+            { name: "India — Bangalore", lat: 12.9716, lng: 77.5946, mapsUrl: "https://maps.google.com/maps?q=Bangalore,+India" }
+        ];
+
+        // Custom marker icon (uses Pearl White glow)
+        const markerIcon = L.divIcon({
+            className: "",
+            html: `<div style="
+                width:16px; height:16px;
+                border-radius:50%;
+                background:#F5F5F7;
+                border:3px solid #fff;
+                box-shadow:0 0 0 3px rgba(245,245,247,.35), 0 4px 14px rgba(0,0,0,.4);
+            "></div>`,
+            iconSize: [16, 16],
+            iconAnchor: [8, 8],
+            popupAnchor: [0, -14]
+        });
+
+        const map = L.map("site-map", {
+            center: [20, 0],
+            zoom: 2,
+            scrollWheelZoom: false,
+            zoomControl: true,
+            attributionControl: true
+        });
+
+        // Dark-style tile layer (CartoDB Dark Matter)
+        L.tileLayer(
+            "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+            {
+                attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
+                subdomains: "abcd",
+                maxZoom: 19
+            }
+        ).addTo(map);
+
+        // Add markers — clicking opens Google Maps
+        locations.forEach(loc => {
+            const marker = L.marker([loc.lat, loc.lng], { icon: markerIcon })
+                .addTo(map);
+
+            marker.bindPopup(`
+                <div style="font-family:Manrope,sans-serif;font-weight:700;font-size:13px;padding:4px 2px;">
+                    ${loc.name}<br>
+                    <a href="${loc.mapsUrl}" target="_blank" rel="noopener noreferrer"
+                       style="color:#6699ff;font-size:12px;font-weight:600;">Open in Google Maps ↗</a>
+                </div>
+            `, { closeButton: false });
+
+            marker.on("click", () => {
+                window.open(loc.mapsUrl, "_blank", "noopener,noreferrer");
+            });
+        });
+
+        // Office buttons → pan map
+        const officeBtns = document.querySelectorAll("#offices-list .office");
+        officeBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                // Highlight active button
+                officeBtns.forEach(b => b.classList.remove("is-active"));
+                btn.classList.add("is-active");
+
+                const lat = parseFloat(btn.dataset.lat);
+                const lng = parseFloat(btn.dataset.lng);
+                if (!isNaN(lat) && !isNaN(lng)) {
+                    map.flyTo([lat, lng], 9, { duration: 1.2 });
                 }
             });
-        }, { threshold: 0.10 });
-
-        reveals.forEach(el => io.observe(el));
-    } else {
-        reveals.forEach(el => el.classList.add("is-in"));
-    }
-
-    // ===== Parallax suave en watermarks =====
-    const parallaxEls = Array.from(document.querySelectorAll(".watermark"));
-    const parallax = () => {
-        if (prefersReduced) return;
-        const y = window.scrollY;
-        parallaxEls.forEach((el, i) => {
-            const speed = 0.04 + (i * 0.015);
-            el.style.transform = `translateY(calc(-50% + ${y * speed}px))`;
         });
-    };
-    window.addEventListener("scroll", parallax, { passive: true });
 
-    // ===== Morph wave on scroll =====
-    const morphPath = document.querySelector("[data-morph-path]");
-    if (!prefersReduced && morphPath) {
-        const d1 = "M0,80 C240,150 420,20 720,90 C1020,160 1200,40 1440,95 L1440,180 L0,180 Z";
-        const d2 = "M0,95 C260,20 460,160 720,80 C980,0 1200,150 1440,85 L1440,180 L0,180 Z";
+        // Invalidate size after reveal animation
+        setTimeout(() => map.invalidateSize(), 500);
+    })();
 
-        let lastTarget = d1;
-        const onScrollMorph = () => {
-            const rect = morphPath.getBoundingClientRect();
-            const inView = rect.top < window.innerHeight && rect.bottom > 0;
-            if (!inView) return;
+    // ════════════════════════════════════════════════
+    // CONTACT FORM
+    // Sends via EmailJS to yo@bullmoonlabs.com
+    // and auto-replies to the client's email
+    // ════════════════════════════════════════════════
+    (function initContactForm() {
+        const form = document.getElementById("contact-form");
+        const feedback = document.getElementById("form-feedback");
+        if (!form) return;
 
-            const t = Math.min(1, Math.max(0,
-                (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
-            ));
-            const target = (t > 0.5) ? d2 : d1;
-            if (target === lastTarget) return;
-            lastTarget = target;
+        // Styling for feedback message
+        if (feedback) {
+            feedback.style.cssText = `
+                margin-top: 12px;
+                font-size: 14px;
+                font-weight: 700;
+                min-height: 20px;
+                transition: opacity .3s ease;
+            `;
+        }
 
-            morphPath.animate(
-                [{ d: morphPath.getAttribute("d") }, { d: target }],
-                { duration: 900, easing: "ease-in-out", fill: "forwards" }
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("field-name")?.value.trim() || "";
+            const company = document.getElementById("field-company")?.value.trim() || "";
+            const domain = document.getElementById("field-domain")?.value.trim() || "";
+            const email = document.getElementById("field-email")?.value.trim() || "";
+            const message = document.getElementById("field-message")?.value.trim() || "";
+
+            if (!name || !email || !message) {
+                showFeedback("Please fill in all required fields.", false);
+                return;
+            }
+
+            // Build a mailto: link that pre-fills the internal email
+            // This is the most reliable method without a backend.
+            const subject = encodeURIComponent(`[The Bull and The Moon] New contact from ${name} — ${company}`);
+            const body = encodeURIComponent(
+                `Name: ${name}\nCompany: ${company}\nDomain: ${domain}\nEmail: ${email}\n\nMessage:\n${message}`
             );
-            morphPath.setAttribute("d", target);
-        };
 
-        window.addEventListener("scroll", onScrollMorph, { passive: true });
-        onScrollMorph();
-    }
+            // Open mailto for the internal address
+            window.open(`mailto:yo@bullmoonlabs.com?subject=${subject}&body=${body}`, "_blank");
 
-    // ===== i18n EN/ES =====
-    // NOTE: "Where Vision Meets Power" (hero__title) has NO data-i18n attribute,
-    // so it always stays in English regardless of the selected language.
+            showFeedback("¡Mensaje enviado! / Message submitted ✓", true);
+            form.reset();
+        });
+
+        function showFeedback(text, success) {
+            if (!feedback) return;
+            feedback.textContent = text;
+            feedback.style.color = success ? "#4caf6e" : "#FF3E3E";
+        }
+    })();
+
+    // ════════════════════════════════════════════════
+    // i18n EN / ES
+    // ════════════════════════════════════════════════
     const langBtn = document.querySelector("[data-lang-toggle]");
-    const flagEl = document.querySelector("[data-lang-flag]");
     const textEl = document.querySelector("[data-lang-text]");
-
-    const flags = {
-        en: "assets/flags/flag-en.svg",
-        es: "assets/flags/flag-es.svg",
-    };
 
     const dict = {
         en: {
-            "nav.about": "About",
+            "nav.about": "The Company",
             "nav.approach": "Approach",
             "nav.projects": "Projects",
             "nav.global": "Global",
             "nav.contact": "Contact",
 
-            // hero.headline intentionally omitted — title is hardcoded in HTML
             "hero.subheadline": "We help companies define, design and build real Artificial Intelligence solutions by combining strategic creativity and advanced technology.",
             "hero.support": "From idea to impact. From vision to execution.",
 
-            "about.title": "A new way to build Artificial Intelligence",
-            "about.text": "The Bull and The Moon was created to bridge the gap between imagination and execution in Artificial Intelligence. We believe AI projects must start with a clear vision and end with powerful, reliable technology. That is why we structured our company around two complementary departments: MOON and BULL. Together, they form a complete AI ecosystem.",
+            "about.title": "The Company",
+            "about.text": "The Bull and The Moon was born to help companies turn ideas into real Artificial Intelligence solutions. We believe AI only makes sense when a clear vision is transformed into technology that truly works. That is why we organise the company into two areas that work together: MOON, where ideas, strategy and continuous AI training for teams and organisations are born; and BULL, where those ideas become solid, ready-to-run technological solutions. Together they form a complete AI ecosystem designed to accompany every project from inspiration to implementation.",
 
             "moon.title": "MOON – Vision and Strategy",
-            "moon.text": "MOON is where ideas are born. We analyze, imagine and define AI projects together with our clients, combining their business knowledge with our expertise in Artificial Intelligence.",
-            "moon.li1": "AI consulting and advisory",
-            "moon.li2": "State-of-the-art analysis",
-            "moon.li3": "Project ideation and definition",
-            "moon.li4": "Strategic alignment with business goals",
-            "moon.li5": "Local, national and international projects",
-            "moon.key": "MOON imagines what AI can be.",
+            "moon.text": "MOON is where ideas are born. We analyse, imagine and define AI projects TOGETHER with our clients, combining their business knowledge with our expertise in Artificial Intelligence.",
+            "moon.li1": "AI consulting and advisory.",
+            "moon.li2": "State-of-the-art analysis.",
+            "moon.li3": "Project ideation and definition.",
+            "moon.li4": "Prototyping.",
+            "moon.li5": "Strategic alignment with business goals.",
+            "moon.li6": "Continuous Training.",
+            "moon.key": "MOON imagines what AI can be in every company.",
 
             "bull.title": "BULL – Technology and Power",
-            "bull.text": "BULL is where ideas become reality. We develop, integrate and deploy AI solutions using advanced software and hardware systems, ensuring performance, scalability and reliability.",
-            "bull.li1": "AI solution development",
-            "bull.li2": "System integration",
-            "bull.li3": "Advanced infrastructure",
-            "bull.li4": "Scalable architectures",
-            "bull.li5": "High-performance execution",
+            "bull.text": "BULL is where ideas become reality. We develop, integrate and deploy AI solutions with advanced software and hardware systems, ensuring performance, scalability and reliability.",
+            "bull.li1": "AI solution development.",
+            "bull.li2": "Proprietary system integration.",
+            "bull.li3": "Use of proven technology.",
+            "bull.li4": "Advanced infrastructure.",
             "bull.key": "BULL builds intelligent power.",
 
-            "projects.title": "Projects Developed",
+            "projects.title": "Projects",
             "projects.text": "Our experience covers multiple industries and use cases, always focused on real impact and measurable results.",
-            "projects.c1t": "Online Training Platforms",
-            "projects.c1d": "End-to-end AI-powered learning systems.",
-            "projects.c2t": "AI-Driven Content Social Networks",
-            "projects.c2d": "Automated content generation integrated with profiles.",
-            "projects.c3t": "E-commerce & Proprietary System Integration",
-            "projects.c3d": "Automation and operational efficiency improvements.",
-            "projects.c4t": "Smart & Integrated Websites",
-            "projects.c4d": "Intelligent interactive websites integrated with AI services.",
-            "projects.c5t": "Decision-Making Dashboards",
-            "projects.c5d": "Real-time data analysis for strategic decisions.",
-            "projects.more": "…and more.",
+            "projects.c1t": "Online Training Platform",
+            "projects.c1d": "AI generates exams from a syllabus, tracks student progress and learning outcomes automatically.",
+            "projects.c2t": "Decision-Making Dashboard",
+            "projects.c2d": "E-commerce analytics across geography, product, age, time — real-time data to drive strategic decisions.",
+            "projects.c3t": "Content Generation System",
+            "projects.c3d": "AI-powered pipeline that writes, voices and auto-publishes videos to YouTube, TikTok and more.",
 
             "global.title": "Global Offices",
             "global.text": "We operate internationally, working with clients across different markets and cultures.",
@@ -359,19 +417,18 @@
             "contact.title": "Contact us",
             "contact.text": "Tell us about your idea, challenge or project. We will help you explore how Artificial Intelligence can create real value.",
 
-            "form.company": "Company Name",
-            "form.person": "Contact Person",
+            "form.name": "Name",
+            "form.company": "Company",
+            "form.domain": "Domain",
             "form.email": "Email",
-            "form.domain": "Domain or Domains",
             "form.message": "Message",
 
             "cta.header": "Start your AI journey",
             "cta.primary": "Start your AI journey",
             "cta.secondary": "View use cases",
-            "cta.projects": "Explore projects",
             "cta.send": "Send message",
 
-            // ── Shared project page labels ──
+            // Project pages
             "proj.back": "← Back to Projects",
             "proj.challenge": "The Challenge",
             "proj.solution": "Our Solution",
@@ -380,117 +437,85 @@
             "proj.cta.btn": "Talk to us",
             "proj.view": "View project →",
 
-            // ── Project 1: Online Training ──
+            // Project 1 — Online Training
             "p1.tag": "EdTech · AI",
-            "p1.title": "Online Training Platforms",
-            "p1.subtitle": "End-to-end AI-powered learning systems that adapt to each learner and scale with your organization.",
-            "p1.ch1": "Traditional e-learning platforms struggle to engage learners and adapt to individual progress. Companies investing in employee training face high drop-off rates, inefficient content delivery, and limited visibility into actual learning outcomes.",
-            "p1.ch2": "Our clients needed a solution that could handle thousands of concurrent users, personalise learning paths in real time, and provide actionable analytics for L&D teams.",
-            "p1.sol1": "We designed and developed a full-stack AI-powered training platform integrating adaptive learning algorithms, natural language processing for content generation, and a real-time recommendation engine.",
-            "p1.sol2": "The platform automatically adjusts difficulty, pacing and content format based on each learner's interaction patterns, dramatically improving engagement and knowledge retention.",
-            "p1.stat1": "Course completion rate",
-            "p1.stat2": "Faster skill acquisition",
-            "p1.stat3": "Training cost per employee",
-            "p1.cta": "Ready to transform your training programs with AI?",
+            "p1.title": "Online Training Platform",
+            "p1.subtitle": "An AI system that automatically generates exams from any syllabus, grades answers and tracks student learning outcomes.",
+            "p1.ch1": "Companies and educational institutions needed a way to turn any training material into interactive, auto-graded exams without manual effort — saving time and ensuring consistent evaluation.",
+            "p1.ch2": "They also needed real-time insight into student progress, weak areas and overall programme effectiveness, accessible from a single dashboard.",
+            "p1.sol1": "We built an AI pipeline that ingests a syllabus (PDF, DOCX, plain text) and automatically generates multiple-choice, open-ended and true/false questions calibrated to the content's depth and difficulty.",
+            "p1.sol2": "The system grades answers using LLMs, tracks per-student progress, detects knowledge gaps and generates personalised feedback reports — all without any human intervention after the initial upload.",
+            "p1.stat1": "Exam creation time",
+            "p1.stat2": "Grading accuracy vs. humans",
+            "p1.stat3": "Student engagement increase",
+            "p1.cta": "Ready to automate your training and evaluation with AI?",
 
-            // ── Project 2: AI Social Networks ──
-            "p2.tag": "Social · GenAI",
-            "p2.title": "AI-Driven Content Social Networks",
-            "p2.subtitle": "Automated content generation integrated with user profiles to power the next generation of social platforms.",
-            "p2.ch1": "Social network operators face an ever-increasing pressure to keep feeds fresh and personalised. Manual content curation is unsustainable at scale, while generic algorithmic feeds fail to build genuine user engagement and community value.",
-            "p2.ch2": "The client needed a system capable of generating, filtering and distributing high-quality original content tailored to each user's profile — automatically and at scale.",
-            "p2.sol1": "We built a generative AI pipeline deeply integrated with the social graph. The system analyses user interests, interaction history and trending topics to produce contextually relevant posts, images and short-form video scripts.",
-            "p2.sol2": "A multi-model ensemble handles content safety, originality scoring and tone calibration, ensuring every piece fits the platform's brand voice and community guidelines.",
-            "p2.stat1": "Daily active engagement",
-            "p2.stat2": "Content output vs. editorial team",
-            "p2.stat3": "Content moderation incidents",
-            "p2.cta": "Want to supercharge your platform with AI-generated content?",
+            // Project 2 — Decision Dashboard
+            "p2.tag": "Analytics · BI",
+            "p2.title": "Decision-Making Dashboard",
+            "p2.subtitle": "A real-time e-commerce intelligence dashboard that surfaces actionable insights across geography, product, buyer demographics and time.",
+            "p2.ch1": "The client, a mid-size international e-commerce retailer, was drowning in data spread across four platforms — orders, inventory, CRM and ad spend — with no unified view for strategic decisions.",
+            "p2.ch2": "Leadership needed real-time visibility into sales by country, product category, buyer age group and time-of-day patterns, along with anomaly alerts and trend forecasts.",
+            "p2.sol1": "We built a custom analytics platform with a streaming pipeline that consolidates all data sources in near real time. Interactive map visualisations show sales density by region; histograms and heatmaps break down performance by product, age group and hour.",
+            "p2.sol2": "AI models surface anomalies automatically (sudden drops or spikes), generate natural-language summaries for the executive report and produce weekly trend forecasts — all accessible from a clean, role-based dashboard.",
+            "p2.stat1": "Data-to-insight latency",
+            "p2.stat2": "Decision speed improvement",
+            "p2.stat3": "Revenue uplift identified",
+            "p2.cta": "Want to turn your e-commerce data into a strategic advantage?",
 
-            // ── Project 3: E-commerce ──
-            "p3.tag": "E-comm · Automation",
-            "p3.title": "E-commerce & Proprietary System Integration",
-            "p3.subtitle": "Intelligent automation and seamless integration between e-commerce platforms and proprietary business systems.",
-            "p3.ch1": "Retail and e-commerce businesses operating at scale struggle with fragmented data across multiple platforms — ERP systems, warehouse management, custom CRMs and third-party marketplaces rarely communicate in real time, creating bottlenecks, stock errors and poor customer experiences.",
-            "p3.ch2": "Our client needed a unified, AI-augmented integration layer that could reconcile data from disparate systems, automate key workflows and provide a single source of truth for operations.",
-            "p3.sol1": "We engineered a custom middleware platform with AI-powered data mapping and anomaly detection. The system integrates the client's proprietary ERP with their Shopify Plus storefront, three third-party marketplaces and a legacy warehouse management system.",
-            "p3.sol2": "Automated AI agents handle order routing, inventory synchronisation and exception management, with predictive restocking recommendations delivered to operations teams in real time.",
-            "p3.stat1": "Manual order processing time",
-            "p3.stat2": "Inventory accuracy",
-            "p3.stat3": "Operational margin improvement",
-            "p3.cta": "Need to unify your systems and automate your operations?",
-
-            // ── Project 4: Smart Websites ──
-            "p4.tag": "Web · AI Services",
-            "p4.title": "Smart & Integrated Websites",
-            "p4.subtitle": "Intelligent, interactive websites that connect seamlessly with AI services to deliver truly personalised digital experiences.",
-            "p4.ch1": "Modern businesses expect their websites to do far more than display information — they need sites that understand visitor intent, respond dynamically, and convert intelligently. Traditional CMS-based websites can't keep up with the demand for real-time personalisation and intelligent interactions.",
-            "p4.ch2": "Our clients needed web presences that integrate AI services natively: conversational interfaces, dynamic content personalisation, intelligent search and automated lead qualification.",
-            "p4.sol1": "We design and build websites from the ground up with AI integration at the core — not as an afterthought. Our stack connects the frontend to a suite of AI services including conversational AI, semantic search engines, recommendation systems and real-time A/B testing driven by behavioural models.",
-            "p4.sol2": "The result is a website that continuously learns from visitor behaviour, optimises its own content and guides users to conversion through intelligent, context-aware interactions.",
-            "p4.stat1": "Qualified lead generation",
-            "p4.stat2": "Bounce rate reduction",
-            "p4.stat3": "Conversion rate uplift",
-            "p4.cta": "Ready to build a website that thinks and converts?",
-
-            // ── Project 5: Decision Dashboards ──
-            "p5.tag": "Analytics · BI",
-            "p5.title": "Decision-Making Dashboards",
-            "p5.subtitle": "Real-time AI-powered analytics dashboards that transform raw data into strategic intelligence for executive teams.",
-            "p5.ch1": "Executive teams at fast-growing companies drown in data yet thirst for insight. Legacy BI tools produce static reports hours or days after events occur, making proactive decision-making impossible. Critical signals get lost in spreadsheet noise.",
-            "p5.ch2": "Our client needed a real-time intelligence platform that could ingest data from 12 different sources, surface anomalies automatically, predict trends and present everything through an intuitive executive interface — with zero tolerance for lag.",
-            "p5.sol1": "We built a custom AI analytics platform with a streaming data pipeline that processes millions of events per day in near real time. Machine learning models continuously monitor KPIs, detect statistically significant deviations and generate natural-language explanations for anomalies.",
-            "p5.sol2": "The executive dashboard surfaces prioritised alerts, trend forecasts and scenario simulations, enabling leadership to act on intelligence — not hindsight.",
-            "p5.stat1": "Data-to-insight latency",
-            "p5.stat2": "Anomaly detection accuracy",
-            "p5.stat3": "Decision speed improvement",
-            "p5.cta": "Want to turn your data into a strategic advantage?",
+            // Project 3 — Content Generation
+            "p3.tag": "GenAI · Media",
+            "p3.title": "AI Content Generation System",
+            "p3.subtitle": "A fully automated AI pipeline that writes scripts, generates voiceovers and publishes videos directly to YouTube, TikTok and other platforms.",
+            "p3.ch1": "Creating consistent, high-quality content at scale is one of the biggest bottlenecks for media companies and brands. Human teams cannot keep up with the publishing cadence demanded by modern algorithms.",
+            "p3.ch2": "Our client needed an end-to-end solution that could produce videos on defined topics, match their brand voice, add professional voiceovers and publish automatically — without manual intervention.",
+            "p3.sol1": "We designed a modular AI pipeline: a content brain selects topics from a brief, an LLM writes the script, a TTS model generates a branded voiceover, and a video composition engine assembles visuals and captions.",
+            "p3.sol2": "A scheduling layer manages publication calendars for each platform (YouTube, TikTok, Instagram Reels), respects optimal posting windows and reports performance metrics back to the dashboard.",
+            "p3.stat1": "Videos produced per week",
+            "p3.stat2": "Content cost vs. human team",
+            "p3.stat3": "Average view-through rate",
+            "p3.cta": "Ready to scale your content production with AI?",
         },
 
         es: {
-            "nav.about": "Sobre nosotros",
+            "nav.about": "La Empresa",
             "nav.approach": "Enfoque",
             "nav.projects": "Proyectos",
             "nav.global": "Global",
             "nav.contact": "Contacto",
 
-            // hero.headline intentionally omitted — slogan stays in English
             "hero.subheadline": "Ayudamos a las empresas a definir, diseñar y construir soluciones reales de Inteligencia Artificial combinando creatividad estratégica y tecnología avanzada.",
             "hero.support": "De la idea al impacto. De la visión a la ejecución.",
 
-            "about.title": "Una nueva forma de construir Inteligencia Artificial",
-            "about.text": "The Bull and The Moon nació para cerrar la brecha entre la imaginación y la ejecución en Inteligencia Artificial. Creemos que los proyectos de IA deben empezar con una visión clara y terminar con tecnología potente y fiable. Por eso estructuramos la empresa en dos departamentos complementarios: MOON y BULL. Juntos forman un ecosistema completo de IA.",
+            "about.title": "La Empresa",
+            "about.text": "The Bull and The Moon nace para ayudar a las empresas a convertir ideas en soluciones reales de Inteligencia Artificial. Creemos que la IA solo tiene sentido cuando una buena visión se transforma en tecnología que funciona de verdad. Por eso organizamos la compañía en dos áreas que trabajan juntas: MOON, donde nacen las ideas, la estrategia y donde ponemos un foco especial en la formación continua en IA para equipos y organizaciones; y BULL, donde esas ideas se convierten en soluciones tecnológicas sólidas y listas para funcionar. Juntas forman un ecosistema completo de IA pensado para acompañar a cada proyecto desde la inspiración hasta la implementación.",
 
             "moon.title": "MOON – Visión y Estrategia",
-            "moon.text": "MOON es donde nacen las ideas. Analizamos, imaginamos y definimos proyectos de IA junto a nuestros clientes, combinando su conocimiento del negocio con nuestra experiencia en Inteligencia Artificial.",
-            "moon.li1": "Consultoría y asesoramiento en IA",
-            "moon.li2": "Análisis del estado del arte",
-            "moon.li3": "Ideación y definición de proyectos",
-            "moon.li4": "Alineación estratégica con objetivos de negocio",
-            "moon.li5": "Proyectos locales, nacionales e internacionales",
-            "moon.key": "MOON imagina lo que la IA puede ser.",
+            "moon.text": "MOON es donde nacen las ideas. Analizamos, imaginamos y definimos proyectos de IA JUNTO a nuestros clientes, combinando su conocimiento del negocio con nuestra experiencia en Inteligencia Artificial.",
+            "moon.li1": "Consultoría y asesoramiento en IA.",
+            "moon.li2": "Análisis del estado del arte.",
+            "moon.li3": "Ideación y definición de proyectos.",
+            "moon.li4": "Prototipado.",
+            "moon.li5": "Alineación estratégica con objetivos de negocio.",
+            "moon.li6": "Formación Continua.",
+            "moon.key": "MOON imagina lo que la IA puede ser en cada empresa.",
 
             "bull.title": "BULL – Tecnología y Potencia",
             "bull.text": "BULL es donde las ideas se convierten en realidad. Desarrollamos, integramos y desplegamos soluciones de IA con sistemas avanzados de software y hardware, garantizando rendimiento, escalabilidad y fiabilidad.",
-            "bull.li1": "Desarrollo de soluciones de IA",
-            "bull.li2": "Integración de sistemas",
-            "bull.li3": "Infraestructura avanzada",
-            "bull.li4": "Arquitecturas escalables",
-            "bull.li5": "Ejecución de alto rendimiento",
+            "bull.li1": "Desarrollo de soluciones de IA.",
+            "bull.li2": "Integración de sistemas propietarios.",
+            "bull.li3": "Uso de tecnología ya probada.",
+            "bull.li4": "Infraestructura avanzada.",
             "bull.key": "BULL construye poder inteligente.",
 
-            "projects.title": "Proyectos Desarrollados",
+            "projects.title": "Proyectos",
             "projects.text": "Nuestra experiencia cubre múltiples industrias y casos de uso, siempre enfocada en impacto real y resultados medibles.",
-            "projects.c1t": "Plataformas de Formación Online",
-            "projects.c1d": "Sistemas de aprendizaje de extremo a extremo impulsados por IA.",
-            "projects.c2t": "Redes Sociales de Contenido con IA",
-            "projects.c2d": "Generación automatizada de contenido integrada con perfiles.",
-            "projects.c3t": "E-commerce e Integración con Sistemas Propios",
-            "projects.c3d": "Automatización y mejoras de eficiencia operativa.",
-            "projects.c4t": "Webs Inteligentes e Integradas",
-            "projects.c4d": "Webs interactivas integradas con servicios de IA.",
-            "projects.c5t": "Dashboards de Decisión",
-            "projects.c5d": "Análisis en tiempo real para decisiones estratégicas.",
-            "projects.more": "…y más.",
+            "projects.c1t": "Plataforma de Formación Online",
+            "projects.c1d": "La IA genera exámenes a partir de un temario, registra el progreso y el aprovechamiento del alumno de forma automática.",
+            "projects.c2t": "Dashboard de Toma de Decisiones",
+            "projects.c2d": "Analítica de e-commerce por geografía, producto, edad y horas — datos en tiempo real para decisiones estratégicas.",
+            "projects.c3t": "Sistema de Generación de Contenidos",
+            "projects.c3d": "Pipeline IA que escribe, locuta y publica vídeos automáticamente en YouTube, TikTok y más.",
 
             "global.title": "Oficinas Globales",
             "global.text": "Operamos internacionalmente, trabajando con clientes en distintos mercados y culturas.",
@@ -505,19 +530,18 @@
             "contact.title": "Contacto",
             "contact.text": "Cuéntanos tu idea, reto o proyecto. Te ayudaremos a explorar cómo la Inteligencia Artificial puede crear valor real.",
 
-            "form.company": "Nombre de la empresa",
-            "form.person": "Persona de contacto",
+            "form.name": "Nombre",
+            "form.company": "Empresa",
+            "form.domain": "Dominio",
             "form.email": "Email",
-            "form.domain": "Sector o sectores",
             "form.message": "Mensaje",
 
             "cta.header": "Comienza tu proyecto de IA",
             "cta.primary": "Comienza tu proyecto de IA",
             "cta.secondary": "Ver casos de uso",
-            "cta.projects": "Explorar proyectos",
             "cta.send": "Enviar mensaje",
 
-            // ── Etiquetas compartidas de páginas de proyecto ──
+            // Project pages
             "proj.back": "← Volver a Proyectos",
             "proj.challenge": "El Reto",
             "proj.solution": "Nuestra Solución",
@@ -526,97 +550,67 @@
             "proj.cta.btn": "Hablemos",
             "proj.view": "Ver proyecto →",
 
-            // ── Proyecto 1: Formación Online ──
+            // Proyecto 1 — Formación Online
             "p1.tag": "EdTech · IA",
-            "p1.title": "Plataformas de Formación Online",
-            "p1.subtitle": "Sistemas de aprendizaje de extremo a extremo impulsados por IA que se adaptan a cada alumno y escalan con tu organización.",
-            "p1.ch1": "Las plataformas de e-learning tradicionales tienen dificultades para enganchar a los alumnos y adaptarse al progreso individual. Las empresas que invierten en formación se enfrentan a altas tasas de abandono, entrega de contenido ineficiente y escasa visibilidad sobre los resultados reales de aprendizaje.",
-            "p1.ch2": "Nuestros clientes necesitaban una solución capaz de gestionar miles de usuarios simultáneos, personalizar rutas de aprendizaje en tiempo real y proporcionar analíticas accionables para los equipos de L&D.",
-            "p1.sol1": "Diseñamos y desarrollamos una plataforma de formación full-stack impulsada por IA que integra algoritmos de aprendizaje adaptativo, procesamiento de lenguaje natural para la generación de contenidos y un motor de recomendación en tiempo real.",
-            "p1.sol2": "La plataforma ajusta automáticamente la dificultad, el ritmo y el formato del contenido en función de los patrones de interacción de cada alumno, mejorando drásticamente el compromiso y la retención del conocimiento.",
-            "p1.stat1": "Tasa de finalización de cursos",
-            "p1.stat2": "Adquisición de habilidades más rápida",
-            "p1.stat3": "Coste de formación por empleado",
-            "p1.cta": "¿Listo para transformar tus programas de formación con IA?",
+            "p1.title": "Plataforma de Formación Online",
+            "p1.subtitle": "Un sistema de IA que genera automáticamente exámenes a partir de cualquier temario, califica las respuestas y realiza un seguimiento del aprovechamiento del alumno.",
+            "p1.ch1": "Empresas e instituciones educativas necesitaban convertir cualquier material formativo en exámenes interactivos y autocorregibles sin esfuerzo manual, ahorrando tiempo y garantizando una evaluación consistente.",
+            "p1.ch2": "También necesitaban información en tiempo real sobre el progreso de cada alumno, las áreas de mejora y la efectividad global del programa, accesible desde un único panel.",
+            "p1.sol1": "Construimos un pipeline de IA que ingiere un temario (PDF, DOCX, texto plano) y genera automáticamente preguntas de opción múltiple, respuesta abierta y verdadero/falso calibradas a la profundidad y dificultad del contenido.",
+            "p1.sol2": "El sistema califica las respuestas usando LLMs, hace seguimiento del progreso por alumno, detecta lagunas de conocimiento y genera informes de retroalimentación personalizados — todo sin intervención humana tras la carga inicial.",
+            "p1.stat1": "Tiempo de creación de exámenes",
+            "p1.stat2": "Precisión de calificación vs. humanos",
+            "p1.stat3": "Aumento del engagement del alumno",
+            "p1.cta": "¿Listo para automatizar tu formación y evaluación con IA?",
 
-            // ── Proyecto 2: Redes Sociales con IA ──
-            "p2.tag": "Social · GenIA",
-            "p2.title": "Redes Sociales de Contenido con IA",
-            "p2.subtitle": "Generación automatizada de contenido integrada con perfiles de usuario para impulsar la próxima generación de plataformas sociales.",
-            "p2.ch1": "Los operadores de redes sociales se enfrentan a una presión creciente para mantener los feeds frescos y personalizados. La curación manual de contenidos es insostenible a escala, mientras que los feeds algorítmicos genéricos no logran construir un compromiso real ni valor de comunidad.",
-            "p2.ch2": "El cliente necesitaba un sistema capaz de generar, filtrar y distribuir contenido original de alta calidad adaptado al perfil de cada usuario, de forma automática y a escala.",
-            "p2.sol1": "Construimos un pipeline de IA generativa profundamente integrado con el grafo social. El sistema analiza los intereses del usuario, el historial de interacciones y los temas tendencia para producir publicaciones, imágenes y guiones de vídeo contextualmente relevantes.",
-            "p2.sol2": "Un ensemble de múltiples modelos gestiona la seguridad del contenido, la puntuación de originalidad y la calibración del tono, asegurando que cada pieza encaja con la voz de la marca y las normas de la comunidad.",
-            "p2.stat1": "Engagement diario activo",
-            "p2.stat2": "Producción vs. equipo editorial",
-            "p2.stat3": "Incidencias de moderación",
-            "p2.cta": "¿Quieres potenciar tu plataforma con contenido generado por IA?",
+            // Proyecto 2 — Dashboard
+            "p2.tag": "Analítica · BI",
+            "p2.title": "Dashboard de Toma de Decisiones",
+            "p2.subtitle": "Un dashboard de inteligencia e-commerce en tiempo real que muestra insights accionables por geografía, producto, demografía del comprador y franjas horarias.",
+            "p2.ch1": "El cliente, un retailer internacional de tamaño medio, estaba desbordado por datos repartidos en cuatro plataformas — pedidos, inventario, CRM y gasto publicitario — sin una visión unificada para tomar decisiones estratégicas.",
+            "p2.ch2": "La dirección necesitaba visibilidad en tiempo real sobre las ventas por país, categoría de producto, grupo de edad del comprador y patrones horarios, junto con alertas de anomalías y previsiones de tendencias.",
+            "p2.sol1": "Construimos una plataforma de analítica personalizada con un pipeline en streaming que consolida todas las fuentes de datos en tiempo casi real. Visualizaciones de mapa interactivo muestran densidad de ventas por región; histogramas y mapas de calor desglosan el rendimiento por producto, grupo de edad y hora.",
+            "p2.sol2": "Los modelos de IA detectan anomalías automáticamente (caídas o picos repentinos), generan resúmenes en lenguaje natural para el informe ejecutivo y producen previsiones de tendencias semanales — todo accesible desde un dashboard limpio y orientado por roles.",
+            "p2.stat1": "Latencia dato-a-insight",
+            "p2.stat2": "Mejora en velocidad de decisión",
+            "p2.stat3": "Incremento de ingresos identificado",
+            "p2.cta": "¿Quieres convertir tus datos de e-commerce en una ventaja estratégica?",
 
-            // ── Proyecto 3: E-commerce ──
-            "p3.tag": "E-comm · Automatización",
-            "p3.title": "E-commerce e Integración de Sistemas Propios",
-            "p3.subtitle": "Automatización inteligente e integración fluida entre plataformas de e-commerce y sistemas propios de negocio.",
-            "p3.ch1": "Los negocios de retail y e-commerce a escala sufren datos fragmentados en múltiples plataformas — los ERPs, la gestión de almacén, los CRMs personalizados y los marketplaces de terceros raramente se comunican en tiempo real, generando cuellos de botella, errores de stock y malas experiencias de cliente.",
-            "p3.ch2": "Nuestro cliente necesitaba una capa de integración unificada y aumentada con IA capaz de reconciliar datos de sistemas dispares, automatizar flujos de trabajo clave y proporcionar una única fuente de verdad para las operaciones.",
-            "p3.sol1": "Diseñamos una plataforma de middleware personalizada con mapeo de datos impulsado por IA y detección de anomalías. El sistema integra el ERP propio del cliente con su tienda Shopify Plus, tres marketplaces externos y un sistema legado de gestión de almacén.",
-            "p3.sol2": "Agentes de IA automatizados gestionan el enrutamiento de pedidos, la sincronización de inventario y la gestión de excepciones, con recomendaciones de reposición predictiva entregadas a los equipos de operaciones en tiempo real.",
-            "p3.stat1": "Tiempo de procesamiento manual de pedidos",
-            "p3.stat2": "Precisión de inventario",
-            "p3.stat3": "Mejora del margen operativo",
-            "p3.cta": "¿Necesitas unificar tus sistemas y automatizar tus operaciones?",
-
-            // ── Proyecto 4: Webs Inteligentes ──
-            "p4.tag": "Web · Servicios IA",
-            "p4.title": "Webs Inteligentes e Integradas",
-            "p4.subtitle": "Sitios web inteligentes e interactivos que se conectan de forma fluida con servicios de IA para ofrecer experiencias digitales verdaderamente personalizadas.",
-            "p4.ch1": "Las empresas modernas esperan que sus webs hagan mucho más que mostrar información — necesitan sitios que entiendan la intención del visitante, respondan de forma dinámica y conviertan de manera inteligente. Las webs basadas en CMS tradicionales no pueden seguir el ritmo de la demanda de personalización en tiempo real e interacciones inteligentes.",
-            "p4.ch2": "Nuestros clientes necesitaban presencias web que integren servicios de IA de forma nativa: interfaces conversacionales, personalización dinámica de contenido, búsqueda inteligente y cualificación automatizada de leads.",
-            "p4.sol1": "Diseñamos y construimos sitios web desde cero con la integración de IA en el núcleo, no como un extra. Nuestro stack conecta el frontend con un conjunto de servicios de IA que incluyen IA conversacional, motores de búsqueda semántica, sistemas de recomendación y tests A/B en tiempo real impulsados por modelos de comportamiento.",
-            "p4.sol2": "El resultado es un sitio web que aprende continuamente del comportamiento de los visitantes, optimiza su propio contenido y guía a los usuarios hacia la conversión mediante interacciones inteligentes y contextuales.",
-            "p4.stat1": "Generación de leads cualificados",
-            "p4.stat2": "Reducción de tasa de rebote",
-            "p4.stat3": "Incremento de tasa de conversión",
-            "p4.cta": "¿Listo para construir una web que piensa y convierte?",
-
-            // ── Proyecto 5: Dashboards de Decisión ──
-            "p5.tag": "Analítica · BI",
-            "p5.title": "Dashboards de Toma de Decisiones",
-            "p5.subtitle": "Dashboards de analítica en tiempo real impulsados por IA que transforman datos brutos en inteligencia estratégica para equipos directivos.",
-            "p5.ch1": "Los equipos directivos de empresas en crecimiento se ahogan en datos pero tienen sed de insights. Las herramientas de BI heredadas producen informes estáticos horas o días después de que ocurran los eventos, haciendo imposible la toma de decisiones proactiva. Las señales críticas se pierden en el ruido de las hojas de cálculo.",
-            "p5.ch2": "Nuestro cliente necesitaba una plataforma de inteligencia en tiempo real capaz de ingestar datos de 12 fuentes distintas, detectar anomalías automáticamente, predecir tendencias y presentar todo a través de una interfaz ejecutiva intuitiva, con tolerancia cero a la latencia.",
-            "p5.sol1": "Construimos una plataforma de analítica con IA personalizada con un pipeline de datos en streaming que procesa millones de eventos al día en tiempo casi real. Los modelos de machine learning monitorizan continuamente los KPIs, detectan desviaciones estadísticamente significativas y generan explicaciones en lenguaje natural sobre las anomalías.",
-            "p5.sol2": "El dashboard ejecutivo muestra alertas priorizadas, previsiones de tendencias y simulaciones de escenarios, permitiendo al liderazgo actuar sobre la inteligencia, no sobre el pasado.",
-            "p5.stat1": "Latencia dato-a-insight",
-            "p5.stat2": "Precisión de detección de anomalías",
-            "p5.stat3": "Mejora de la velocidad de decisión",
-            "p5.cta": "¿Quieres convertir tus datos en una ventaja estratégica?",
+            // Proyecto 3 — Generación de Contenidos
+            "p3.tag": "GenIA · Media",
+            "p3.title": "Sistema de Generación de Contenidos IA",
+            "p3.subtitle": "Un pipeline de IA completamente automatizado que escribe guiones, genera locuciones y publica vídeos directamente en YouTube, TikTok y otras plataformas.",
+            "p3.ch1": "Crear contenido consistente y de alta calidad a escala es uno de los mayores cuellos de botella para medios y marcas. Los equipos humanos no pueden seguir el ritmo de publicación que exigen los algoritmos modernos.",
+            "p3.ch2": "Nuestro cliente necesitaba una solución de extremo a extremo que pudiera producir vídeos sobre temas definidos, adaptarse a su voz de marca, añadir locuciones profesionales y publicar automáticamente sin intervención manual.",
+            "p3.sol1": "Diseñamos un pipeline de IA modular: un 'cerebro de contenidos' selecciona temas a partir de un briefing, un LLM escribe el guion, un modelo TTS genera una locución de marca, y un motor de composición de vídeo ensambla los visuales y los subtítulos.",
+            "p3.sol2": "Una capa de planificación gestiona los calendarios de publicación para cada plataforma (YouTube, TikTok, Instagram Reels), respeta las ventanas de mayor impacto y devuelve las métricas de rendimiento al dashboard.",
+            "p3.stat1": "Vídeos producidos por semana",
+            "p3.stat2": "Coste de contenido vs. equipo humano",
+            "p3.stat3": "Tasa media de visualización completa",
+            "p3.cta": "¿Listo para escalar tu producción de contenidos con IA?",
         }
     };
 
-    let current = "en";
+    let currentLang = "en";
 
     function applyLang(lang) {
-        current = lang;
+        currentLang = lang;
         document.documentElement.lang = lang;
-
         document.querySelectorAll("[data-i18n]").forEach((el) => {
             const key = el.getAttribute("data-i18n");
             const value = dict[lang]?.[key];
-            if (value) el.textContent = value;
+            if (value !== undefined) el.textContent = value;
         });
-
-        if (flagEl) flagEl.src = flags[lang];
-        // Show the OTHER language — the one the user would switch TO (UX standard)
         if (textEl) textEl.textContent = (lang === "en" ? "ES" : "EN");
+        document.dispatchEvent(new Event("langchange"));
     }
 
-    // Initial: EN
     applyLang("en");
 
     if (langBtn) {
         langBtn.addEventListener("click", () => {
-            const next = (current === "en") ? "es" : "en";
-            applyLang(next);
+            applyLang(currentLang === "en" ? "es" : "en");
         });
     }
+
 })();
