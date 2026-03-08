@@ -45,28 +45,41 @@
     }
 
     // ════════════════════════════════════════════════
-    // HERO LOGO HOVER GIF
-    // Only animates the hero logo (logo-hero.png)
-    // Requires: id="hero-logo" in the HTML img tag
+    // LOGO HOVER GIF (Desktop & Mobile)
+    // Animates both the header and hero logos
     // ════════════════════════════════════════════════
-    (function initHeroLogoHover() {
-        const heroLogo = document.getElementById("hero-logo");
-        if (!heroLogo) return;
+    (function initLogoHover() {
+        const logos = [
+            { el: document.getElementById("header-logo"), static: "assets/logos/logo-main.png" },
+            { el: document.getElementById("hero-logo"), static: "assets/logos/logo-hero.png" }
+        ];
 
-        const staticSrc = "assets/logos/logo-hero.png";
         const gifSrc = "assets/logos/logo-hover.gif";
-        let resetTimer = null;
 
-        heroLogo.addEventListener("mouseenter", () => {
-            clearTimeout(resetTimer);
-            heroLogo.src = `${gifSrc}?t=${Date.now()}`;
-        });
+        logos.forEach(logo => {
+            if (!logo.el) return;
+            let resetTimer = null;
 
-        heroLogo.addEventListener("mouseleave", () => {
-            clearTimeout(resetTimer);
-            resetTimer = setTimeout(() => {
-                heroLogo.src = staticSrc;
-            }, 30);
+            const playGif = () => {
+                clearTimeout(resetTimer);
+                logo.el.src = `${gifSrc}?t=${Date.now()}`;
+            };
+
+            const stopGif = () => {
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(() => {
+                    logo.el.src = logo.static;
+                }, 30);
+            };
+
+            // Desktop hover
+            logo.el.addEventListener("mouseenter", playGif, { passive: true });
+            logo.el.addEventListener("mouseleave", stopGif, { passive: true });
+
+            // Mobile touch
+            logo.el.addEventListener("touchstart", playGif, { passive: true });
+            logo.el.addEventListener("touchend", stopGif, { passive: true });
+            logo.el.addEventListener("touchcancel", stopGif, { passive: true });
         });
     })();
 
