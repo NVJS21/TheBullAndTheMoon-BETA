@@ -1048,10 +1048,7 @@ a.carousel__slide {
     height: 100%;
 }
 
-/* Override Leaflet default tile filter for slight warmth */
-.leaflet-tile-pane {
-    filter: saturate(.88) brightness(.96);
-}
+/* Leaflet overrides */
 
 /* ══════════════════════════════════════════
    WHY SECTION

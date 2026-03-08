@@ -280,13 +280,13 @@
             attributionControl: true
         });
 
-        // Dark-style tile layer (CartoDB Dark Matter)
+        // Google Maps style tile layer
         L.tileLayer(
-            "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+            "https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
             {
-                attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
-                subdomains: "abcd",
-                maxZoom: 19
+                attribution: '&copy; Google Maps',
+                maxZoom: 20,
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
             }
         ).addTo(map);
 
