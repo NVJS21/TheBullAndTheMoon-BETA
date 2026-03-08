@@ -44,37 +44,19 @@
         reveals.forEach(el => el.classList.add("is-in"));
     }
     // ════════════════════════════════════════════════
-    // HERO LOGO HOVER GIF
-    // Animates the hero logo with logo-hover.gif
+    // HERO LOGO HOVER (Mobile Touch Support)
+    // Desktop hover is handled purely by CSS.
     // ════════════════════════════════════════════════
     (function initHeroLogoHover() {
-        const heroLogo = document.querySelector(".hero__logo");
-        if (!heroLogo) return;
+        const wrapper = document.querySelector(".hero__logo-wrapper");
+        if (!wrapper) return;
 
-        const staticSrc = "assets/logos/logo-hero.png";
-        const gifSrc = "assets/logos/logo-hover.gif";
-        let resetTimer = null;
+        const activate = () => wrapper.classList.add("is-active");
+        const deactivate = () => wrapper.classList.remove("is-active");
 
-        const playGif = () => {
-            clearTimeout(resetTimer);
-            heroLogo.src = `${gifSrc}?t=${Date.now()}`;
-        };
-
-        const stopGif = () => {
-            clearTimeout(resetTimer);
-            resetTimer = setTimeout(() => {
-                heroLogo.src = staticSrc;
-            }, 30);
-        };
-
-        // Desktop hover
-        heroLogo.addEventListener("mouseenter", playGif, { passive: true });
-        heroLogo.addEventListener("mouseleave", stopGif, { passive: true });
-
-        // Mobile touch
-        heroLogo.addEventListener("touchstart", playGif, { passive: true });
-        heroLogo.addEventListener("touchend", stopGif, { passive: true });
-        heroLogo.addEventListener("touchcancel", stopGif, { passive: true });
+        wrapper.addEventListener("touchstart", activate, { passive: true });
+        wrapper.addEventListener("touchend", deactivate, { passive: true });
+        wrapper.addEventListener("touchcancel", deactivate, { passive: true });
     })();
 
 

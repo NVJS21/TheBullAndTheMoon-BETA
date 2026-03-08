@@ -425,12 +425,43 @@ ul {
     }
 }
 
+.hero__logo-wrapper {
+    position: relative;
+    display: inline-block;
+    width: min(540px, 85%);
+    margin-bottom: 24px;
+}
+
 .hero__logo {
-    width: min(680px, 96%);
+    width: 100%;
+    display: block;
     opacity: .97;
     filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .35));
-    margin-bottom: 24px;
     mix-blend-mode: screen;
+    transition: opacity 0.4s ease;
+}
+
+.hero__logo-gif {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.hero__logo-wrapper:hover .hero__logo,
+.hero__logo-wrapper.is-active .hero__logo {
+    opacity: 0;
+}
+
+.hero__logo-wrapper:hover .hero__logo-gif,
+.hero__logo-wrapper.is-active .hero__logo-gif {
+    opacity: 1;
 }
 
 /* Title shimmer — Pearl White */
