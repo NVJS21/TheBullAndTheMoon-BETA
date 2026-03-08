@@ -233,15 +233,15 @@
             { name: "India — Bangalore", lat: 12.9716, lng: 77.5946, mapsUrl: "https://maps.google.com/maps?q=Bangalore,+India" }
         ];
 
-        // Custom marker icon (uses Pearl White glow)
+        // Custom marker icon (Neon Red)
         const markerIcon = L.divIcon({
             className: "",
             html: `<div style="
                 width:16px; height:16px;
                 border-radius:50%;
-                background:#F5F5F7;
-                border:3px solid #fff;
-                box-shadow:0 0 0 3px rgba(245,245,247,.35), 0 4px 14px rgba(0,0,0,.4);
+                background:#FF3E3E;
+                border:3px solid rgba(255,62,62,.5);
+                box-shadow:0 0 0 4px rgba(255,62,62,.25), 0 0 18px rgba(255,62,62,.55), 0 4px 14px rgba(0,0,0,.5);
             "></div>`,
             iconSize: [16, 16],
             iconAnchor: [8, 8],
