@@ -619,4 +619,69 @@
         });
     }
 
+    // ════════════════════════════════════════════════
+    // CONTACT FORM SUBMISSION (AJAX)
+    // ════════════════════════════════════════════════
+    (function initContactForm() {
+        const form = document.getElementById("contact-form");
+        if (!form) return;
+
+        const feedbackEl = document.getElementById("form-feedback");
+        const submitBtn = form.querySelector("button[type='submit']");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            // Revisa validez HTML5
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Datos
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // Loading state
+            const originalBtnText = submitBtn.textContent;
+            // Forzamos un texto según el lang actual, el atributo data-i18n lo pisará después si cambia el idioma
+            submitBtn.textContent = currentLang === "es" ? "Enviando..." : "Sending...";
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = "0.7";
+            feedbackEl.textContent = "";
+            feedbackEl.className = "form__feedback"; // resets classes
+
+            try {
+                const response = await fetch("contact.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    feedbackEl.textContent = currentLang === "es"
+                        ? "¡Mensaje enviado con éxito! Nos pondremos en contacto pronto."
+                        : "Message sent successfully! We will get in touch soon.";
+                    feedbackEl.classList.add("is-success");
+                    form.reset();
+                } else {
+                    throw new Error(result.message || "Server Error");
+                }
+            } catch (error) {
+                console.error("Form error:", error);
+                feedbackEl.textContent = currentLang === "es"
+                    ? "Hubo un error al enviar el formulario. Por favor, inténtalo más tarde."
+                    : "There was an error sending the form. Please try again later.";
+                feedbackEl.classList.add("is-error");
+            } finally {
+                // Restore button state
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = "1";
+            }
+        });
+    })();
+
 })();

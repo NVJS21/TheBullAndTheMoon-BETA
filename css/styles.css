@@ -1119,6 +1119,29 @@ a.carousel__slide {
     box-shadow: 0 0 0 4px rgba(10, 10, 10, .06);
 }
 
+.form__feedback {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.form__feedback.is-success {
+    color: #0b823f;
+    /* Deep green */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.form__feedback.is-error {
+    color: #e53935;
+    /* Red */
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* ══════════════════════════════════════════
    FOOTER
    ══════════════════════════════════════════ */
